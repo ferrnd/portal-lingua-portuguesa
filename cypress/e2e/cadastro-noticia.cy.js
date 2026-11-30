@@ -105,12 +105,13 @@ describe('Login e cadastro de uma notícia', () => {
         // 6. Consultar a notícia na listagem pública
         cy.log('**Passo 6: procurar a notícia na lista pública**');
         cy.visit('/noticias');
-        cy.contains('h3', noticia.titulo).should('be.visible').scrollIntoView();
+        // Com a data mais recente, ela vira a manchete da página
+        cy.contains('a', noticia.titulo).should('be.visible').scrollIntoView();
         cy.screenshot('passo-6-lista', { capture: 'viewport', overwrite: true });
 
         // 7. Abrir a notícia e conferir o detalhe
         cy.log('**Passo 7: abrir a notícia e conferir os dados**');
-        cy.contains('h3', noticia.titulo).click();
+        cy.contains('a', noticia.titulo).click();
         cy.location('pathname').should('match', /^\/noticias\/\d+$/);
         cy.contains('h1', noticia.titulo).should('be.visible');
         cy.contains('31 de dezembro de 2026').should('be.visible');
