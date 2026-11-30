@@ -12,7 +12,6 @@ const noticias = {
     textoNovo: 'Nova notícia',
     colunas: [
         { title: 'Título', dataIndex: 'titulo' },
-        { title: 'Data', dataIndex: 'dataPublicacao', width: 120, render: (d) => new Date(d).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) },
     ],
     campos: [
         { nome: 'titulo', rotulo: 'Título' },
@@ -31,7 +30,6 @@ const videos = {
     textoNovo: 'Novo vídeo',
     colunas: [
         { title: 'Título', dataIndex: 'titulo' },
-        { title: 'Id do YouTube', dataIndex: 'youtubeId', width: 150 },
     ],
     campos: [
         { nome: 'titulo', rotulo: 'Título' },
@@ -46,9 +44,7 @@ const questoes = {
     api: '/api/questoes',
     textoNovo: 'Nova questão',
     colunas: [
-        { title: 'Nº', dataIndex: 'id', width: 60 },
         { title: 'Enunciado', dataIndex: 'enunciado', render: (e) => (e.length > 120 ? `${e.slice(0, 120)}...` : e) },
-        { title: 'Resposta', dataIndex: 'respostaCorreta', width: 90 },
     ],
     campos: [
         { nome: 'enunciado', rotulo: 'Enunciado', tipo: 'texto-longo', linhas: 6 },

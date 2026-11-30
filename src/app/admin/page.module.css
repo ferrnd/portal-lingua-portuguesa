@@ -1,13 +1,27 @@
 .pagina {
-    padding-top: 24px;
+    padding-top: 40px;
+    padding-bottom: 64px;
+}
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.topo h1 {
+    color: #0b1220;
+    font-size: 1.8rem;
+    font-weight: 500;
 }
 
 .usuario {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 12px;
-    margin-bottom: 20px;
     color: var(--cinza);
     font-size: 0.9rem;
 }
