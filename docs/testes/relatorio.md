@@ -6,7 +6,7 @@ Este documento registra os testes do Portal de Língua Portuguesa (Vocábulo): o
 
 | Item | Valor |
 | ---- | ----- |
-| Data | 25/11/2026 |
+| Data | 29/11/2026 |
 | Servidor | Produção local (`npx next build` e `npx next start`) |
 | Banco | PostgreSQL real no Supabase, com os dados do `prisma/seed.js` |
 | Ferramenta | `curl` no terminal, para chamar a API e as páginas |
@@ -20,12 +20,12 @@ As rotas de leitura são públicas, porque o site precisa delas para mostrar o c
 
 | Teste | Esperado | Resultado |
 | ----- | -------- | --------- |
-| `GET /api/noticias` | 200 e a lista de notícias | ✅ 200, 15 notícias |
+| `GET /api/noticias` | 200 e a lista de notícias | ✅ 200, 25 notícias |
 | `GET /api/noticias/1` | 200 e a notícia 1 | ✅ 200 |
 | `GET /api/noticias/abc` | 400, id inválido | ✅ 400, "O ID enviado não é um número válido." |
 | `GET /api/noticias/99999` | 404, não existe | ✅ 404, "Registro não encontrado." |
 | `GET /api/noticias?titulo=enem` | 200 e só as notícias com "enem" no título | ✅ 200 |
-| `GET /api/videos` | 200 e a lista de vídeos | ✅ 200, 15 vídeos |
+| `GET /api/videos` | 200 e a lista de vídeos | ✅ 200, 16 vídeos |
 | `GET /api/videos/1` | 200 e o vídeo 1 | ✅ 200 |
 | `GET /api/questoes` | 200 e a lista de questões | ✅ 200, 25 questões |
 | `GET /api/questoes/1` | 200 e a questão 1 | ✅ 200 |
@@ -53,12 +53,12 @@ Nenhum registro foi alterado ou apagado nesses testes.
 | Página | Esperado | Resultado |
 | ------ | -------- | --------- |
 | `/` | Abre com as últimas notícias do banco | ✅ 200 |
-| `/noticias` | Lista as 15 notícias | ✅ 200 |
+| `/noticias` | Lista as 25 notícias (manchete, destaques e lista) | ✅ 200 |
 | `/noticias/1` | Abre o detalhe da notícia | ✅ 200 |
 | `/noticias/99999` | Mostra a página de "não encontrada" | ✅ Mostra a página 404 do Next.js |
 | `/videos` | Lista os vídeos do banco | ✅ 200 |
 | `/sobre` | Abre | ✅ 200 |
-| `/simulado`, `/dicas`, `/carreiras`, `/estagio` | Abrem | ✅ 200 (páginas ainda sem conteúdo) |
+| `/simulado`, `/dicas`, `/carreiras`, `/estagio` | Abrem com o conteúdo | ✅ 200 |
 | `/admin` sem login | Manda para a tela de login | ✅ 307, redireciona para o login do Clerk |
 
 ## 4. Responsividade
@@ -67,9 +67,9 @@ O site foi aberto no navegador em três tamanhos de tela:
 
 | Tela | O que foi conferido | Resultado |
 | ---- | ------------------- | --------- |
-| Computador (1366×768) | Cabeçalho com as abas, faixa do topo, notícias em grade, rodapé | ✅ |
+| Computador (1366×768) | Cabeçalho com as abas, título e foto do topo, cartões em grade, rodapé | ✅ |
 | Tablet (768×1024) | Menu vira botão, faixa e abas se ajustam | ✅ |
-| Celular (375×812) | Cabeçalho vira uma barra só, menu abre em um cartão, notícias em uma coluna | ✅ |
+| Celular (375×812) | Cabeçalho vira uma barra só, menu abre em um cartão, grades viram uma coluna; nenhuma das 9 páginas rola para o lado | ✅ |
 
 ## 5. Teste automatizado com Cypress
 
@@ -82,11 +82,11 @@ O teste obrigatório do projeto (login e cadastro de uma notícia) está em [`cy
 | 3 | Abre o painel | Aparecem o título "Painel" e "Conectado como administrador" |
 | 4 | Clica em "Nova notícia", preenche os campos e salva | A API responde 201, aparece o aviso "Registro criado com sucesso!" e a notícia entra na tabela |
 | 5 | Busca a notícia em `GET /api/noticias` | Ela está no banco com título, resumo, conteúdo, data e imagem iguais aos enviados |
-| 6 | Abre `/noticias` | A notícia aparece na listagem pública |
+| 6 | Abre `/noticias` | A notícia aparece na listagem pública (como manchete, por ter a data mais recente) |
 | 7 | Abre a notícia | Título, data por extenso, os dois parágrafos e a imagem (carregada) estão certos |
 | Limpeza | Exclui a notícia pelo painel | Aparece o aviso de exclusão, e a API não encontra mais a notícia |
 
-**Resultado (26/11/2026):** ✅ 2 testes, 2 passaram, em 31 segundos. Logo depois, o banco de teste foi conferido: 15 notícias e nenhuma notícia de teste sobrando.
+**Resultado (29/11/2026):** ✅ 2 testes, 2 passaram, em 41 segundos. A notícia de teste foi apagada no fim, e o banco de teste continua com as 25 notícias do seed.
 
 Evidências:
 
@@ -102,7 +102,7 @@ Evidências:
 | `passo-4a-formulario.png` | Formulário de nova notícia preenchido |
 | `passo-4b-cadastrada.png` | Aviso "Registro criado com sucesso!" e a notícia na tabela |
 | `passo-5-banco.png` | Conferências em verde de que a notícia foi salva no banco com os dados certos |
-| `passo-6-lista.png` | A notícia na listagem pública `/noticias` |
+| `passo-6-lista.png` | A notícia como manchete na listagem pública `/noticias` |
 | `passo-7-detalhe.png` | Página de detalhe da notícia, com título, data, texto e imagem |
 | `limpeza.png` | Aviso de exclusão da notícia de teste |
 
@@ -114,13 +114,15 @@ Evidências:
 
 | Teste | Esperado | Resultado |
 | ----- | -------- | --------- |
-| Abrir `/simulado` | Mostra as 25 questões do banco, com as alternativas A a E | ✅ |
-| Escolher uma alternativa | A alternativa fica marcada e a barra de progresso avança | ✅ |
-| Finalizar faltando questões | Aviso "Ainda faltam 24 questões..." e o simulado não é corrigido | ✅ |
-| Responder as 25 e finalizar | Mostra a nota (acertos de 25) e uma mensagem conforme o resultado | ✅ |
-| Correção | Questões certas com borda verde e "Acertou", erradas com borda vermelha e "Errou"; a alternativa correta fica verde, a errada marcada fica vermelha, e aparece a explicação | ✅ |
-| Refazer | Limpa todas as respostas e volta ao topo | ✅ |
-| Celular (375×812) | Alternativas em uma coluna e barra de progresso fixa no topo ao rolar | ✅ |
+| Abrir `/simulado` | Mostra a tela de início com o botão para começar | ✅ |
+| Começar | Mostra uma questão por vez, com as alternativas A a E e as bolinhas numeradas das 25 questões | ✅ |
+| Escolher uma alternativa | A alternativa fica marcada e a bolinha da questão fica como respondida | ✅ |
+| Clicar numa bolinha | Vai direto para aquela questão | ✅ |
+| Finalizar faltando questões | Aviso de quantas faltam, e o simulado não é corrigido | ✅ |
+| Responder as 25 e finalizar | Mostra a nota e o placar com acertos, erros e porcentagem | ✅ |
+| Correção | Acertos em verde e erros em vermelho, com a alternativa correta e a explicação de cada questão | ✅ |
+| Refazer | Limpa as respostas e volta para a primeira questão | ✅ |
+| Celular (375×812) | Alternativas em uma coluna e bolinhas quebrando em linhas | ✅ |
 
 ## 7. Pendentes
 

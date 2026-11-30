@@ -1,27 +1,27 @@
-Testes executados em 25/11/2026 22:08 contra o servidor de produção local (next build + next start), com o banco real do Supabase.
+Testes executados em 29/11/2026 23:48 contra o servidor de produção local (next build + next start), com o banco real do Supabase.
 
 == API: leitura (pública) ==
 [200] GET /api/noticias
-      [{"id":11,"titulo":"Literatura indígena e afro-brasileira ganha espaço em festival literário","resumo":"Escritores discutem a importância de apresentar hist
-      total: 15
+      [{"id":18,"titulo":"Professora e aluna de Rondônia são premiadas com crônica em olimpíada nacional","resumo":"Uma professora de Castanheiras (RO) 
+      total: 25
 [200] GET /api/noticias/1
-      {"data":{"id":1,"titulo":"Brasil ainda tem 8,4 milhões de pessoas que não sabem ler e escrever","resumo":"Apesar da redução da taxa de analfabetismo no Bras
+      {"data":{"id":1,"titulo":"Brasil ainda tem 8,4 milhões de pessoas que não sabem ler e escrever","resumo":"Apesar da redução da taxa de analfabetis
 [400] GET /api/noticias/abc (id inválido)
       {"error":"O ID enviado não é um número válido."}
 [404] GET /api/noticias/99999 (não existe)
       {"error":"Registro não encontrado."}
 [200] GET /api/noticias?titulo=enem (filtro)
-      [{"id":2,"titulo":"Tema da redação do ENEM 2026 é a valorização do SUS","resumo":"O tema da redação do ENEM 2026 foi \"A valorização do Sistema Único 
+      [{"id":24,"titulo":"Inep divulga o gabarito oficial do Enem 2026; notas saem em janeiro","resumo":"O gabarito oficial dos dois dias do Enem 2026 foi p
 [200] GET /api/videos
-      [{"id":1,"titulo":"10 Curiosidades sobre a Língua Portuguesa","descricao":"Dez curiosidades sobre a língua portuguesa, da origem comum com o galego às vogais
-      total: 15
+      [{"id":1,"titulo":"10 Curiosidades sobre a Língua Portuguesa","descricao":"Dez curiosidades sobre a língua portuguesa, da origem comum com o galego 
+      total: 16
 [200] GET /api/videos/1
-      {"data":{"id":1,"titulo":"10 Curiosidades sobre a Língua Portuguesa","descricao":"Dez curiosidades sobre a língua portuguesa, da origem comum com o galego às
+      {"data":{"id":1,"titulo":"10 Curiosidades sobre a Língua Portuguesa","descricao":"Dez curiosidades sobre a língua portuguesa, da origem comum com o 
 [200] GET /api/questoes
-      [{"id":1,"enunciado":"Leia o trecho: \"O ônibus lotado seguia devagar, e a cidade, indiferente, engolia seus passageiros como quem não sente o gosto do que co
+      [{"id":1,"enunciado":"Leia o trecho: \"O ônibus lotado seguia devagar, e a cidade, indiferente, engolia seus passageiros como quem não sente o gosto
       total: 25
 [200] GET /api/questoes/1
-      {"data":{"id":1,"enunciado":"Leia o trecho: \"O ônibus lotado seguia devagar, e a cidade, indiferente, engolia seus passageiros como quem não sente o gosto do
+      {"data":{"id":1,"enunciado":"Leia o trecho: \"O ônibus lotado seguia devagar, e a cidade, indiferente, engolia seus passageiros como quem não sente 
 
 == API: escrita sem login (deve ser bloqueada no back-end) ==
 [401] POST /api/noticias sem login
