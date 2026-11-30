@@ -142,7 +142,7 @@ O teste faz login no Clerk com a conta de teste, cadastra uma notícia pelo pain
 | [Atas](docs/scrum/atas/) | Registro das reuniões |
 | [Relatório de testes](docs/testes/relatorio.md) | Testes feitos e resultados |
 
-O quadro completo das tarefas está no Trello da equipe.
+O quadro completo das tarefas está no [Trello da equipe](https://trello.com/b/ScWLdcYz/projetos-portal-integrador-senai).
 
 ## Equipe
 
@@ -168,6 +168,16 @@ As notícias usam a imagem por link externo, como pede o projeto. Sempre que pos
 | 13 | `placa-machado-de-assis.webp` | Jonathan Borba/Pexels | Licença Pexels |
 | 14 | `bienal-livro-sp-2026.webp` | Alesp (rostos borrados) | Uso com crédito |
 | 15 | `formacao-de-leitores.webp` | SME/Prefeitura de São Paulo (rostos e nomes borrados) | Uso com crédito |
+| 16 | `fuvest-2027-autoras.webp` | Cecília Bastos/USP Imagens | Uso com crédito |
+| 17 | `olimpiada-professores.webp` | Divulgação (rosto borrado) | Uso com crédito |
+| 18 | `cronica-castanheiras.webp` | Extra de Rondônia (rostos e nome borrados) | Uso com crédito |
+| 19 | `premio-oceanos.webp` | PublishNews (rostos borrados) | Uso com crédito |
+| 20 | `feira-livro-porto-alegre.webp` | Carla Reginato/CRL (rostos borrados) | Uso com crédito |
+| 21 | `unicamp-2027.webp` | Quero Bolsa | Uso com crédito |
+| 22 | `premio-leya.webp` | Agência Brasil (rosto borrado) | Uso com crédito |
+| 23 | `olimpiada-portugues-estudantes.webp` | Olimpíada de Português (ilustração) | Uso com crédito |
+| 24 | `gabarito-enem-2026.webp` | Quero Bolsa | Uso com crédito |
+| 25 | `premio-sao-paulo-literatura.webp` | Prêmio São Paulo de Literatura | Uso com crédito |
 
 ### Outras imagens
 
@@ -175,5 +185,16 @@ As notícias usam a imagem por link externo, como pede o projeto. Sempre que pos
 | ------- | ------------ | ------- |
 | `hero.webp` | Fundo do topo da página inicial | Unsplash (foto "vintage books collection"), em preto e branco |
 | `anuncio.webp` | Fundo do anúncio do simulado, na página inicial | Unsplash (foto de um gabarito sendo preenchido), em preto e branco |
-| `textura.webp` | Fundo do cartão da vírgula | Textura de parede escolhida pela equipe, clareada |
-| `textura-concreto.webp` | Botão principal e cartão azul da página inicial | Textura de concreto escolhida pela equipe |
+| `textura-azul.webp` | Botões principais e cartões azuis, com o azul por cima | Textura de papel escolhida pela equipe, em preto e branco |
+| `textura.webp` | Cartões cinza e cartão da vírgula | Textura de parede escolhida pela equipe, clareada |
+| `fotos/dicas.webp` | Card de Dicas na home e topo da página Dicas | Unsplash (foto OEvLi8LM7cc, caderno com marca-textos) |
+| `fotos/carreiras.webp` | Card de Carreiras na home e topo da página Carreiras | Unsplash (foto LmcjRvuMgnU, estantes de uma biblioteca) |
+| `fotos/estagio.webp` | Card de Estágio na home e topo da página Estágio | Unsplash (foto lMScFOdgRNg, mãos digitando no notebook) |
+| `fotos/videos.webp` | Card de Vídeos na home e topo da página Vídeos | Unsplash (foto 7MbJh7ge6y8, estudo com tablet e caderno) |
+| `fotos/noticias.webp` | Cartão do jornalista em Carreiras | Unsplash (foto wTV4F7iDfXo, pilha de jornais) |
+| `fotos/simulado.webp` | Topo da página Simulado | Unsplash (foto 3Hcz2zvPqBI, mesa com folhas de estudo) |
+| `fotos/leitura.webp` | Seção de leitura em Dicas | Unsplash (foto HNjWq8WPyoY, mesa com livros) |
+| `fotos/caderno.webp` | Cartão do simulado em Dicas | Unsplash (foto wN7hxU_P0aI, caderno aberto com lápis) |
+| `fotos/anotacoes.webp` | Processo seletivo em Estágio | Unsplash (foto 1rm4_SojyNM, mão escrevendo ao lado do notebook) |
+| `fotos/mesa-tecnologia.webp` | Faixa do SENAI em Carreiras | Unsplash (foto xjyHDnA93Pk, mesa com notebook e livros) |
+| `fotos/sobre.webp` | Seção do projeto em Sobre nós | Unsplash (foto l8c46wvbEv8, de Janmesh Shah, sala de aula) |

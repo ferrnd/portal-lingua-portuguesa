@@ -2,7 +2,7 @@
 
 Quem fez o quê no Portal de Língua Portuguesa (Vocábulo). Seguindo a LGPD, a equipe aparece só pelo primeiro nome ou apelido.
 
-O quadro completo, com todos os cartões e o histórico, está no Trello da equipe.
+O quadro completo, com todos os cartões e o histórico, está no [Trello da equipe](https://trello.com/b/ScWLdcYz/projetos-portal-integrador-senai).
 
 ## Equipe
 
