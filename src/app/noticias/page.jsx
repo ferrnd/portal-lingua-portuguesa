@@ -1,14 +1,14 @@
-import TopoPagina from '@/components/TopoPagina';
 import Noticias from '@/components/Noticias';
-import styles from './page.module.css';
 
 export default function PaginaNoticias() {
     return (
-        <>
-            <TopoPagina titulo="Notícias" subtitulo="Leitura, educação, literatura e vestibulares." />
-            <main className={`container ${styles.pagina}`}>
-                <Noticias />
-            </main>
-        </>
+        <main className="container">
+            <section className="topo">
+                <h1>O que está acontecendo na Língua Portuguesa</h1>
+                <p>Leitura, educação, literatura e vestibulares, com as notícias mais recentes primeiro.</p>
+            </section>
+
+            <Noticias />
+        </main>
     );
 }

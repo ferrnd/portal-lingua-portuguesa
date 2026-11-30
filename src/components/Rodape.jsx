@@ -1,6 +1,5 @@
 import styles from './Rodape.module.css';
 
-// Mesmo rodapé do Portal Integrador, com os links deste portal
 export default function Rodape() {
     return (
         <footer className={styles.rodape}>

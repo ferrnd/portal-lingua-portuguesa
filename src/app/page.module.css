@@ -1,9 +1,5 @@
-/* Estilo inspirado na Trustly: fundo branco, títulos grandes e finos,
-   preto como cor principal e o azul do portal só nos detalhes */
-
-/* Título centralizado */
 .topo {
-    /* Menos espaço em cima, porque a linha do título já tem folga acima das letras */
+
     padding-top: 41px;
     text-align: center;
 }
@@ -30,11 +26,11 @@
     align-items: center;
     gap: 10px;
     padding: 14px 28px;
-    border-radius: 10px;
-    /* Textura de concreto por baixo do azul */
+    border-radius: 5px;
+
     background:
         linear-gradient(rgba(37, 99, 235, 0.72), rgba(37, 99, 235, 0.72)),
-        url('/textura-concreto.webp') center / cover;
+        url('/textura-azul.webp') center / 400px;
     color: var(--branco);
     font-weight: 700;
 }
@@ -48,7 +44,6 @@
     transform: translateX(4px);
 }
 
-/* Bloco arredondado com a foto de livros */
 .vitrine {
     display: flex;
     align-items: center;
@@ -56,7 +51,7 @@
     min-height: 360px;
     margin-top: 32px;
     padding: 40px 24px;
-    border-radius: 16px;
+    border-radius: 8px;
     background:
         linear-gradient(rgba(11, 18, 32, 0.35), rgba(11, 18, 32, 0.55)),
         url('/hero.webp') center / cover;
@@ -67,7 +62,6 @@
     max-width: 540px;
 }
 
-/* Faixa dos vestibulares */
 .vestibulares {
     margin-top: 40px;
     text-align: center;
@@ -93,7 +87,6 @@
     letter-spacing: -0.02em;
 }
 
-/* Seções */
 .secao {
     margin-top: 64px;
 }
@@ -119,7 +112,7 @@
     gap: 6px;
     padding: 9px 18px;
     border: 1px solid #c9ced6;
-    border-radius: 10px;
+    border-radius: 5px;
     color: #0b1220;
     font-size: 0.9rem;
     font-weight: 600;
@@ -134,7 +127,6 @@
     font-weight: 600;
 }
 
-/* Três notícias em destaque, cada cartão com um estilo */
 .destaques {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -149,7 +141,7 @@
     min-height: 340px;
     padding: 26px;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 7px;
 }
 
 .destaqueFoto h3,
@@ -171,12 +163,11 @@
     -webkit-line-clamp: 2;
 }
 
-/* Foto no topo dos cartões 2 e 3 */
 .destaqueImagem {
     width: 100%;
     aspect-ratio: 16 / 9;
     margin-bottom: 16px;
-    border-radius: 10px;
+    border-radius: 5px;
     object-fit: cover;
 }
 
@@ -192,7 +183,7 @@
 }
 
 .destaqueClaro {
-    /* Textura de parede, clareada com uma camada por cima */
+
     background:
         linear-gradient(rgba(240, 242, 245, 0.55), rgba(240, 242, 245, 0.55)),
         url('/textura.webp') center / 420px;
@@ -207,10 +198,10 @@
 }
 
 .destaqueEscuro {
-    /* Textura de concreto por baixo do azul */
+
     background:
         linear-gradient(rgba(37, 99, 235, 0.74), rgba(37, 99, 235, 0.74)),
-        url('/textura-concreto.webp') center / cover;
+        url('/textura-azul.webp') center / 400px;
     color: var(--branco);
 }
 
@@ -243,7 +234,6 @@
     text-underline-offset: 4px;
 }
 
-/* Lista de notícias + coluna lateral */
 .portal {
     display: grid;
     grid-template-columns: 1fr 360px;
@@ -270,7 +260,7 @@
 .itemLista img {
     width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 10px;
+    border-radius: 5px;
     object-fit: cover;
 }
 
@@ -313,8 +303,8 @@
 
 .cartaoSimulado {
     padding: 26px;
-    border-radius: 14px;
-    /* Foto do gabarito bem suave por trás do azul */
+    border-radius: 7px;
+
     background:
         linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.9)),
         url('/anuncio.webp') center / cover;
@@ -348,7 +338,7 @@
     align-items: center;
     gap: 8px;
     padding: 11px 20px;
-    border-radius: 10px;
+    border-radius: 5px;
     background: var(--branco);
     color: #0b1220;
     font-size: 0.92rem;
@@ -361,8 +351,8 @@
 
 .cartaoDica {
     padding: 26px;
-    border-radius: 14px;
-    /* Textura de parede bem suave */
+    border-radius: 7px;
+
     background:
         linear-gradient(rgba(240, 242, 245, 0.55), rgba(240, 242, 245, 0.55)),
         url('/textura.webp') center / 420px;
@@ -392,14 +382,13 @@
     font-size: 0.93rem;
 }
 
-/* Cartão da videoaula: ocupa o espaço que sobra na coluna */
 .cartaoVideo {
     display: flex;
     flex: 1;
     flex-direction: column;
     padding: 20px;
     border: 1px solid var(--borda);
-    border-radius: 14px;
+    border-radius: 7px;
     background: var(--branco);
     color: #0b1220;
 }
@@ -409,7 +398,7 @@
     aspect-ratio: 16 / 9;
     margin-bottom: 16px;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 5px;
 }
 
 .videoCapa iframe {
@@ -441,7 +430,6 @@
     text-underline-offset: 3px;
 }
 
-/* Cartões com foto e botão "+" */
 .explore {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -452,7 +440,7 @@
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 6px;
     background: #eef1f4;
 }
 
@@ -528,7 +516,7 @@
         min-height: 0;
         margin-top: 28px;
         padding: 24px 16px;
-        border-radius: 12px;
+        border-radius: 6px;
     }
 
     .secao {

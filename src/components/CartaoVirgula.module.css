@@ -1,7 +1,6 @@
-/* Cartão com a textura de parede (a mesma da versão antiga dos botões e cards) */
 .caderno {
     padding: 32px;
-    border-radius: 12px;
+    border-radius: 6px;
     background-color: var(--branco);
     background-image: url('/textura.webp');
     background-size: 420px;
@@ -37,13 +36,12 @@
     margin-top: 20px;
     padding: 10px 20px;
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     background: #2a3242;
     color: var(--branco);
     font-weight: 700;
 }
 
-/* Cinza-escuro que fica preto no hover (diferente do azul do "Fazer o simulado") */
 .botao:hover {
     background: #0b1220;
 }

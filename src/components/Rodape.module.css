@@ -1,7 +1,6 @@
-/* Mesmo visual do rodapé do Portal Integrador */
 .rodape {
     margin-top: 96px;
-    /* Mesma foto de livros do topo da página inicial, escurecida */
+
     background:
         linear-gradient(rgba(11, 18, 32, 0.82), rgba(11, 18, 32, 0.9)),
         url('/hero.webp') center / cover;

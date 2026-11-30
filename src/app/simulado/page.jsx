@@ -1,30 +1,34 @@
 import { Suspense } from 'react';
 import { connection } from 'next/server';
-import TopoPagina from '@/components/TopoPagina';
 import Simulado from '@/components/Simulado';
 import QuestaoModel from '@/models/QuestaoModel.js';
-import styles from './page.module.css';
 
 async function QuestoesDoSimulado() {
     await connection();
     const questoes = await QuestaoModel.buscarTodos();
 
     if (questoes.length === 0) {
-        return <p className={styles.vazio}>Nenhuma questão cadastrada ainda. Volte em breve!</p>;
+        return <p className="introducao">Nenhuma questão cadastrada ainda. Volte em breve!</p>;
     }
 
-    return <Simulado questoes={questoes} />;
+    return (
+        <section className="secao">
+            <Simulado questoes={questoes} />
+        </section>
+    );
 }
 
 export default function PaginaSimulado() {
     return (
-        <>
-            <TopoPagina titulo="Simulado" subtitulo="25 questões de vestibular com correção e explicação." />
-            <main className={`container ${styles.pagina}`}>
-                <Suspense fallback={<p>Carregando as questões...</p>}>
-                    <QuestoesDoSimulado />
-                </Suspense>
-            </main>
-        </>
+        <main className="container">
+            <section className="topo">
+                <h1>Teste o que você sabe</h1>
+                <p>Questões do Enem, Fuvest, Unesp, UERJ, PUC-SP e UEA, com a correção e a explicação de cada resposta.</p>
+            </section>
+
+            <Suspense fallback={<p className="introducao">Carregando as questões...</p>}>
+                <QuestoesDoSimulado />
+            </Suspense>
+        </main>
     );
 }

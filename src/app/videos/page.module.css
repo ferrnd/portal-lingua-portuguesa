@@ -1,18 +1,29 @@
-.pagina {
-    padding-top: 48px;
-}
-
-.grade {
+.destaque {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: 7fr 5fr;
+    gap: 20px;
 }
 
-.card {
-    overflow: hidden;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    background: var(--papel);
+.videoGrande {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #0b1220;
+}
+
+.destaque > div {
+    justify-content: center;
+    padding: 32px;
+}
+
+.tituloDestaque {
+    color: #0b1220;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
 }
 
 .video {
@@ -20,43 +31,36 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    background: var(--azul-escuro);
+    border-radius: 6px;
+    background: #0b1220;
 }
 
-.texto {
-    padding: 16px 18px 20px;
+.card h3 {
+    margin-top: 14px;
+    color: #0b1220;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
 }
 
-.texto h3 {
-    margin-bottom: 6px;
-    color: var(--azul-escuro);
-    font-size: 1.08rem;
-    font-weight: 600;
-    line-height: 1.25;
-}
-
-.texto p {
+.card p {
+    margin-top: 6px;
     color: var(--cinza);
-    font-size: 0.9rem;
+    font-size: 0.93rem;
 }
 
-.vazio {
-    padding: 40px;
-    border: 1px dashed var(--borda);
-    border-radius: 10px;
-    background: var(--papel);
-    color: var(--cinza);
-    text-align: center;
-}
-
-@media (max-width: 900px) {
-    .grade {
-        grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1000px) {
+    .destaque {
+        grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    .grade {
-        grid-template-columns: 1fr;
+    .destaque > div {
+        padding: 22px;
+    }
+
+    .tituloDestaque {
+        font-size: 1.5rem;
     }
 }

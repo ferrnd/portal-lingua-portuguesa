@@ -1,317 +1,245 @@
-import TopoPagina from '@/components/TopoPagina';
 import {
-  GraduationCap,
-  FileCheck2,
-  Languages,
-  Newspaper,
-  PenTool,
-  BookOpen,
-  Search,
-  Building2,
-  Code2,
-  Wrench,
-  Zap,
-  FileText,
-  Headphones,
-  Presentation,
-  CheckCircle2,
-  ExternalLink,
+    BookOpen,
+    Building2,
+    Code2,
+    ExternalLink,
+    FileCheck2,
+    FileText,
+    GraduationCap,
+    Headphones,
+    Languages,
+    Newspaper,
+    PenTool,
+    Presentation,
+    Search,
+    Wrench,
+    Zap,
 } from 'lucide-react';
 import styles from './page.module.css';
 
 export default function Carreiras() {
-  return (
-    <>
-      <TopoPagina
-        titulo="Carreiras"
-        subtitulo="Profissões em que o Português faz diferença."
-      />
-
-      <main className={`container ${styles.principal}`}>
-        <section className={styles.secao}>
-          <p className={styles.introducao}>
-            Quem gosta de ler e escrever pode transformar isso em profissão. E não é
-            só quem estuda Letras que precisa do português: em qualquer carreira,
-            inclusive nas técnicas, saber se comunicar bem faz diferença na hora de
-            conseguir um emprego, crescer na empresa e trabalhar em equipe.
-          </p>
-        </section>
-
-        <section className={styles.secao}>
-          <h2 className={styles.tituloSecao}>Profissões ligadas ao português</h2>
-          <p className={styles.subtituloSecao}>
-            Conheça as principais áreas para quem deseja trabalhar diretamente com a
-            leitura, a escrita e a linguagem.
-          </p>
-
-          <div className={styles.gradeCards}>
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <GraduationCap size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Professor de Língua Portuguesa</h3>
-              <p className={styles.cardTexto}>
-                Ensina gramática, redação e literatura em escolas e cursos.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Licenciatura em Letras
-              </span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <FileCheck2 size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Revisor de textos</h3>
-              <p className={styles.cardTexto}>
-                Corrige erros e deixa os textos mais claros em editoras, jornais e
-                empresas.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Letras, Jornalismo ou Comunicação
-              </span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <Languages size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Tradutor e intérprete</h3>
-              <p className={styles.cardTexto}>
-                Traduz textos e falas de outros idiomas, inclusive em Libras.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Letras ou curso específico de Libras
-              </span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <Newspaper size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Jornalista</h3>
-              <p className={styles.cardTexto}>
-                Apura fatos, entrevista pessoas e escreve notícias e reportagens.
-              </p>
-              <span className={styles.cardFormacao}>Formação: Jornalismo</span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <PenTool size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Redator</h3>
-              <p className={styles.cardTexto}>
-                Cria textos para sites, redes sociais e campanhas de propaganda.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Letras, Jornalismo ou Publicidade
-              </span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <BookOpen size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Editor de livros</h3>
-              <p className={styles.cardTexto}>
-                Acompanha a produção de um livro, do texto do autor até a publicação.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Letras, Editoração ou Jornalismo
-              </span>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeWrapper}>
-                <Search size={24} />
-              </div>
-              <h3 className={styles.cardTitulo}>Linguista</h3>
-              <p className={styles.cardTexto}>
-                Pesquisa como as línguas funcionam e mudam ao longo do tempo.
-              </p>
-              <span className={styles.cardFormacao}>
-                Formação: Letras, com mestrado ou doutorado
-              </span>
-            </article>
-          </div>
-
-          <div className={styles.cardBranco}>
-            <div className={styles.cabecalhoCardBranco}>
-              <Building2 size={22} className={styles.iconeAzul} />
-              <h3 className={styles.tituloCardBranco}>Onde essas pessoas trabalham</h3>
-            </div>
-            <p className={styles.textoCardBranco}>
-              Escolas, universidades, editoras, jornais, emissoras de rádio e TV,
-              agências de publicidade e empresas de tecnologia. Muitos profissionais
-              da área também trabalham por conta própria, atendendo vários clientes ao
-              mesmo tempo, principalmente revisores, tradutores e redatores.
-            </p>
-            <p className={styles.textoCardBranco}>
-              Com a internet, a demanda por bons textos aumentou: sites, aplicativos e
-              redes sociais precisam de pessoas que escrevam de forma clara e correta.
-            </p>
-          </div>
-        </section>
-
-        <section className={styles.secao}>
-          <div className={styles.cardAzul}>
-            <div className={styles.senaiCabecalho}>
-              <div>
-                <h2 className={styles.tituloSenai}>
-                  O português nos cursos do SENAI Valinhos
-                </h2>
-                <p className={styles.textoSenai}>
-                  Nos cursos técnicos do SENAI Valinhos, escrever e ler bem também faz
-                  parte do trabalho do dia a dia, mesmo em áreas que parecem distantes
-                  da língua portuguesa.
-                </p>
-              </div>
-              <a
-                href="https://sp.senai.br/unidade/valinhos/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.botaoContornoBranco}
-              >
-                <span>Site do SENAI Valinhos</span>
-                <ExternalLink size={18} />
-              </a>
-            </div>
-
-            <div className={styles.gradeSenai}>
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <Code2 size={20} />
-                  <h3>Desenvolvimento de Sistemas</h3>
-                </div>
+    return (
+        <main className="container">
+            <section className="topo">
+                <h1>Seu português também pode virar profissão</h1>
                 <p>
-                  Documentar o sistema, entender e registrar o que o cliente precisa,
-                  escrever manuais e criar mensagens claras para quem vai usar o
-                  programa. Um código bem feito, mas mal explicado, é difícil de
-                  manter.
+                    Quem gosta de ler e escrever pode trabalhar com isso. E, em qualquer carreira, inclusive nas técnicas,
+                    se comunicar bem faz diferença para conseguir um emprego e crescer na empresa.
                 </p>
-              </div>
+            </section>
 
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <Wrench size={20} />
-                  <h3>Mecânica e manutenção</h3>
+            <section
+                className="vitrine"
+                style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.45)), url(/fotos/carreiras.webp)' }}
+            >
+                <div className="vitrineCartao">
+                    <span className="etiqueta"><Building2 size={16} /> Onde essas pessoas trabalham</span>
+                    <h2>Escolas, editoras, jornais, agências e empresas de tecnologia</h2>
+                    <p>Com a internet, a procura por quem escreve de forma clara e correta só aumentou.</p>
                 </div>
-                <p>
-                  Preencher ordens de serviço, escrever relatórios sobre o reparo feito
-                  e interpretar manuais técnicos e normas de segurança.
-                </p>
-              </div>
+            </section>
 
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <Zap size={20} />
-                  <h3>Eletroeletrônica</h3>
+            <nav className="indice">
+                <span>Nesta página:</span>
+                <a href="#profissoes">Profissões</a>
+                <a href="#senai">SENAI Valinhos</a>
+                <a href="#funcoes">Funções</a>
+                <a href="#comecar">Como começar</a>
+            </nav>
+
+            <section id="profissoes" className="secao">
+                <div className="secaoTopo">
+                    <div>
+                        <h2>Profissões ligadas ao português</h2>
+                        <p>Áreas para quem quer trabalhar diretamente com a leitura, a escrita e a linguagem.</p>
+                    </div>
                 </div>
-                <p>
-                  Registrar inspeções, escrever laudos e entender normas como a NR-10,
-                  que trata da segurança em instalações elétricas.
-                </p>
-              </div>
-            </div>
 
-            <p className={styles.destaqueSenai}>
-              Um técnico que escreve bem consegue explicar um problema com clareza,
-              registrar o que foi feito sem deixar dúvidas e se comunicar melhor com
-              clientes e colegas.
-            </p>
+                <div className="grade3">
+                    <article className="cartaoClaro">
+                        <span className="icone"><GraduationCap size={22} /></span>
+                        <h3>Professor de Língua Portuguesa</h3>
+                        <p>Ensina gramática, redação e literatura em escolas e cursos.</p>
+                        <span className={styles.rodapeCartao}>Formação: Licenciatura em Letras</span>
+                    </article>
 
-            <h3 className={styles.subtituloSenai}>
-              Funções que unem a formação técnica com a escrita:
-            </h3>
+                    <article className="cartaoBranco">
+                        <span className="icone"><FileCheck2 size={22} /></span>
+                        <h3>Revisor de textos</h3>
+                        <p>Corrige erros e deixa os textos mais claros em editoras, jornais e empresas.</p>
+                        <span className={styles.rodapeCartao}>Formação: Letras, Jornalismo ou Comunicação</span>
+                    </article>
 
-            <div className={styles.gradeSenai}>
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <FileText size={20} />
-                  <h4>Redator técnico</h4>
+                    <article className="cartaoClaro">
+                        <span className="icone"><Languages size={22} /></span>
+                        <h3>Tradutor e intérprete</h3>
+                        <p>Traduz textos e falas de outros idiomas, inclusive em Libras.</p>
+                        <span className={styles.rodapeCartao}>Formação: Letras ou curso específico de Libras</span>
+                    </article>
+
+                    <article
+                        className={`cartaoFoto ${styles.largo}`}
+                        style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.88)), url(/fotos/noticias.webp)' }}
+                    >
+                        <span className="etiqueta"><Newspaper size={16} /> Jornalista</span>
+                        <h3>Apura fatos, entrevista pessoas e escreve notícias e reportagens</h3>
+                        <p>Formação: Jornalismo</p>
+                    </article>
+
+                    <article className="cartaoBranco">
+                        <span className="icone"><PenTool size={22} /></span>
+                        <h3>Redator</h3>
+                        <p>Cria textos para sites, redes sociais e campanhas de propaganda.</p>
+                        <span className={styles.rodapeCartao}>Formação: Letras, Jornalismo ou Publicidade</span>
+                    </article>
+
+                    <article className="cartaoClaro">
+                        <span className="icone"><BookOpen size={22} /></span>
+                        <h3>Editor de livros</h3>
+                        <p>Acompanha a produção de um livro, do texto do autor até a publicação.</p>
+                        <span className={styles.rodapeCartao}>Formação: Letras, Editoração ou Jornalismo</span>
+                    </article>
+
+                    <article className="cartaoBranco">
+                        <span className="icone"><Search size={22} /></span>
+                        <h3>Linguista</h3>
+                        <p>Pesquisa como as línguas funcionam e mudam ao longo do tempo.</p>
+                        <span className={styles.rodapeCartao}>Formação: Letras, com mestrado ou doutorado</span>
+                    </article>
+
+                    <article className="cartaoAzul">
+                        <span className="etiqueta">Por conta própria</span>
+                        <h3>Muitos trabalham como autônomos</h3>
+                        <p>
+                            Principalmente revisores, tradutores e redatores, que atendem vários clientes ao mesmo tempo.
+                        </p>
+                    </article>
                 </div>
-                <p>
-                  Escreve manuais, tutoriais e a documentação de produtos e sistemas.
-                </p>
-              </div>
+            </section>
 
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <Headphones size={20} />
-                  <h4>Analista de suporte</h4>
+            <section id="senai"
+                className={styles.faixaFoto}
+                style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.84), rgba(11, 18, 32, 0.92)), url(/fotos/mesa-tecnologia.webp)' }}
+            >
+                <div className="secaoTopo">
+                    <div>
+                        <h2>O português nos cursos do SENAI Valinhos</h2>
+                        <p>
+                            Ler e escrever bem também faz parte do dia a dia nas áreas técnicas, mesmo nas que parecem
+                            distantes da língua portuguesa.
+                        </p>
+                    </div>
+                    <a
+                        href="https://sp.senai.br/unidade/valinhos/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="botaoContorno"
+                    >
+                        Site do SENAI Valinhos <ExternalLink size={16} />
+                    </a>
                 </div>
-                <p>
-                  Atende clientes e explica soluções de forma simples, por escrito ou
-                  por telefone.
-                </p>
-              </div>
 
-              <div className={styles.itemSenai}>
-                <div className={styles.itemSenaiTopo}>
-                  <Presentation size={20} />
-                  <h4>Instrutor técnico</h4>
+                <div className="grade3">
+                    <article className={styles.cartaoVidro}>
+                        <h3><Code2 size={20} /> Desenvolvimento de Sistemas</h3>
+                        <p>
+                            Documentar o sistema, registrar o que o cliente precisa, escrever manuais e mensagens claras.
+                            Um código bem feito, mas mal explicado, é difícil de manter.
+                        </p>
+                    </article>
+                    <article className={styles.cartaoVidro}>
+                        <h3><Wrench size={20} /> Mecânica e manutenção</h3>
+                        <p>
+                            Preencher ordens de serviço, escrever relatórios sobre o reparo feito e interpretar manuais
+                            técnicos e normas de segurança.
+                        </p>
+                    </article>
+                    <article className={styles.cartaoVidro}>
+                        <h3><Zap size={20} /> Eletroeletrônica</h3>
+                        <p>
+                            Registrar inspeções, escrever laudos e entender normas como a NR-10, que trata da segurança em
+                            instalações elétricas.
+                        </p>
+                    </article>
                 </div>
-                <p>
-                  Ensina a profissão a outras pessoas, o que exige clareza na fala e na
-                  escrita.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section className={styles.secao}>
-          <h2 className={styles.tituloSecao}>Como começar ainda no ensino médio</h2>
-          <p className={styles.subtituloSecao}>
-            Atitudes práticas para desenvolver a leitura e a escrita desde já.
-          </p>
-
-          <div className={styles.cardBranco}>
-            <ul className={styles.listaDicas}>
-              <li className={styles.itemDica}>
-                <CheckCircle2 size={20} className={styles.iconeAzul} />
+            <section id="funcoes" className="secao portal">
                 <div>
-                  <strong>Leia com frequência:</strong> livros, crônicas e reportagens
-                  ampliam o vocabulário e ajudam a escrever melhor.
+                    <h2 className="subtitulo">Funções que unem técnica e escrita</h2>
+                    <div className="lista">
+                        <div className="itemLista">
+                            <span className="numero"><FileText size={30} /></span>
+                            <div>
+                                <h3>Redator técnico</h3>
+                                <p>Escreve manuais, tutoriais e a documentação de produtos e sistemas.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero"><Headphones size={30} /></span>
+                            <div>
+                                <h3>Analista de suporte</h3>
+                                <p>Atende clientes e explica soluções de forma simples, por escrito ou por telefone.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero"><Presentation size={30} /></span>
+                            <div>
+                                <h3>Instrutor técnico</h3>
+                                <p>Ensina a profissão a outras pessoas, o que exige clareza na fala e na escrita.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </li>
 
-              <li className={styles.itemDica}>
-                <CheckCircle2 size={20} className={styles.iconeAzul} />
-                <div>
-                  <strong>Escreva todos os dias:</strong> mesmo textos curtos, como um
-                  resumo do que você estudou.
-                </div>
-              </li>
+                <aside className="lateral">
+                    <div className="cartaoClaro">
+                        <span className="etiqueta">Por que isso importa</span>
+                        <h3>Um técnico que escreve bem se destaca</h3>
+                        <p>
+                            Ele explica um problema com clareza, registra o que foi feito sem deixar dúvidas e se comunica
+                            melhor com clientes e colegas.
+                        </p>
+                    </div>
+                </aside>
+            </section>
 
-              <li className={styles.itemDica}>
-                <CheckCircle2 size={20} className={styles.iconeAzul} />
-                <div>
-                  <strong>Peça revisão:</strong> mostre seus textos para um professor ou
-                  colega e aprenda com as correções.
+            <section id="comecar" className="secao">
+                <div className="secaoTopo">
+                    <div>
+                        <h2>Como começar ainda no ensino médio</h2>
+                        <p>Atitudes práticas para desenvolver a leitura e a escrita desde já.</p>
+                    </div>
                 </div>
-              </li>
 
-              <li className={styles.itemDica}>
-                <CheckCircle2 size={20} className={styles.iconeAzul} />
-                <div>
-                  <strong>Participe de concursos:</strong> a Olimpíada de Língua
-                  Portuguesa e os concursos de redação são ótimas oportunidades.
+                <div className={styles.passos}>
+                    <div className="passo">
+                        <span>Passo 1</span>
+                        <h3>Leia com frequência</h3>
+                        <p>Livros, crônicas e reportagens ampliam o vocabulário.</p>
+                    </div>
+                    <div className="passo">
+                        <span>Passo 2</span>
+                        <h3>Escreva todo dia</h3>
+                        <p>Mesmo textos curtos, como um resumo do que estudou.</p>
+                    </div>
+                    <div className="passo">
+                        <span>Passo 3</span>
+                        <h3>Peça revisão</h3>
+                        <p>Mostre seus textos a um professor ou colega e aprenda com as correções.</p>
+                    </div>
+                    <div className="passo">
+                        <span>Passo 4</span>
+                        <h3>Participe de concursos</h3>
+                        <p>A Olimpíada de Língua Portuguesa e os concursos de redação são ótimas chances.</p>
+                    </div>
+                    <div className="passo">
+                        <span>Passo 5</span>
+                        <h3>Treine a redação</h3>
+                        <p>Ela é cobrada no Enem, em vestibulares e em processos seletivos.</p>
+                    </div>
                 </div>
-              </li>
-
-              <li className={styles.itemDica}>
-                <CheckCircle2 size={20} className={styles.iconeAzul} />
-                <div>
-                  <strong>Treine a redação do Enem:</strong> ela é cobrada em muitos
-                  vestibulares e processos seletivos.
-                </div>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </main>
-    </>
-  );
+            </section>
+        </main>
+    );
 }

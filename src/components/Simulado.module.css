@@ -6,81 +6,192 @@
     margin: 0 auto;
 }
 
-/* Barra de progresso que acompanha a rolagem */
-.progresso {
-    position: sticky;
-    top: 12px;
-    z-index: 5;
+.etiqueta {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    background: var(--branco);
-    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
-    font-size: 0.92rem;
-    white-space: nowrap;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
-.barra {
-    flex: 1;
-    height: 8px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--salvia-claro);
+.inicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    padding: 40px 24px;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgba(11, 18, 32, 0.25), rgba(11, 18, 32, 0.55)),
+        url('/fotos/simulado.webp') center / cover;
 }
 
-.barra div {
-    height: 100%;
-    border-radius: 10px;
-    background: var(--terracota);
-    transition: width 0.4s;
-}
-
-/* Cartão do resultado */
-.resultado {
+.inicioCartao {
+    width: 100%;
+    max-width: 500px;
     padding: 32px;
-    border-radius: 12px;
+    border-radius: 7px;
+    background-color: var(--branco);
+    background-image: url('/textura.webp');
+    background-size: 420px;
+    background-blend-mode: multiply;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    color: #0b1220;
+}
+
+.inicioCartao h2 {
+    margin-top: 8px;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.inicioCartao ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 24px;
+    padding-left: 18px;
+    color: var(--cinza);
+    font-size: 0.95rem;
+}
+
+.progresso {
+    position: sticky;
+    top: 84px;
+    z-index: 5;
+    padding: 16px 20px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+}
+
+.progresso p {
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+.progresso strong {
+    color: #0b1220;
+}
+
+.bolinhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.bolinha,
+.bolinhaAtual,
+.bolinhaRespondida {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--borda);
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--cinza);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.bolinha:hover {
+    border-color: var(--azul-escuro);
+}
+
+.bolinhaRespondida {
+    border-color: #c7d7fb;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+.bolinhaAtual {
+    border-color: var(--azul-escuro);
     background: var(--azul-escuro);
+    color: var(--branco);
+}
+
+.resultado {
+    padding: 40px 32px;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgba(37, 99, 235, 0.74), rgba(37, 99, 235, 0.74)),
+        url('/textura-azul.webp') center / 400px;
     color: var(--branco);
     text-align: center;
 }
 
 .rotulo {
-    color: #c5d3ee;
+    color: #dbe7ff;
     font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .nota {
-    margin: 6px 0;
-    font-size: 3.4rem;
-    font-weight: 800;
+    margin: 8px 0;
+    font-size: 5rem;
+    font-weight: 400;
+    letter-spacing: -0.05em;
     line-height: 1;
 }
 
 .nota span {
     color: #c5d3ee;
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-size: 2rem;
 }
 
 .mensagem {
     max-width: 460px;
-    margin: 0 auto 22px;
-    color: #dbe5ff;
+    margin: 0 auto;
+    color: #dbe7ff;
 }
 
-/* Questões */
+.placar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 480px;
+    margin: 28px auto;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.placar strong {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.placar span {
+    color: #dbe7ff;
+    font-size: 0.85rem;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tituloRevisao {
+    margin-top: 24px;
+    color: #0b1220;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
 .questao,
 .questaoCerta,
 .questaoErrada {
-    padding: 24px;
+    padding: 32px;
     border: 1px solid var(--borda);
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--branco);
 }
 
@@ -96,11 +207,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .numero {
-    color: var(--salvia-escuro);
+    color: var(--azul-escuro);
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -126,11 +237,12 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 18px;
-    line-height: 1.6;
+    margin-bottom: 22px;
+    color: #0b1220;
+    font-size: 1.12rem;
+    line-height: 1.65;
 }
 
-/* Alternativas */
 .alternativas {
     display: flex;
     flex-direction: column;
@@ -146,24 +258,24 @@
     align-items: center;
     gap: 14px;
     width: 100%;
-    padding: 12px 14px;
+    padding: 14px 16px;
     border: 1px solid var(--borda);
-    border-radius: 10px;
+    border-radius: 6px;
     background: var(--branco);
-    color: var(--texto);
+    color: #0b1220;
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 0.97rem;
     text-align: left;
     cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
 }
 
 .alternativa:hover {
-    border-color: var(--azul);
-    background: var(--papel);
+    border-color: var(--azul-escuro);
 }
 
 .alternativaEscolhida {
-    border-color: var(--azul);
+    border-color: var(--azul-escuro);
     background: var(--azul-claro);
 }
 
@@ -189,8 +301,8 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border: 1px solid var(--borda);
     border-radius: 50%;
     background: var(--branco);
@@ -198,9 +310,14 @@
     font-weight: 700;
 }
 
+.alternativa:hover .letra {
+    border-color: var(--azul-escuro);
+    color: var(--azul-escuro);
+}
+
 .alternativaEscolhida .letra {
-    border-color: var(--azul);
-    background: var(--azul);
+    border-color: var(--azul-escuro);
+    background: var(--azul-escuro);
     color: var(--branco);
 }
 
@@ -217,16 +334,19 @@
 }
 
 .explicacao {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--papel);
-    color: var(--texto);
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 6px;
+    background:
+        linear-gradient(rgba(240, 242, 245, 0.55), rgba(240, 242, 245, 0.55)),
+        url('/textura.webp') center / 420px;
+    background-color: #eef1f4;
+    background-blend-mode: normal, multiply;
+    color: #0b1220;
     font-size: 0.93rem;
     line-height: 1.6;
 }
 
-/* Botões */
 .final {
     display: flex;
     flex-direction: column;
@@ -240,98 +360,6 @@
     text-align: center;
 }
 
-.botao,
-.botaoClaro {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    align-self: center;
-    padding: 14px 32px;
-    border: none;
-    border-radius: 10px;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.botao {
-    background: var(--terracota);
-    color: var(--branco);
-}
-
-.botao:hover {
-    background: var(--terracota-escuro);
-}
-
-.botaoClaro {
-    background: var(--branco);
-    color: var(--azul-escuro);
-}
-
-.botaoClaro:hover {
-    background: var(--azul-claro);
-}
-
-@media (max-width: 600px) {
-    .questao,
-    .questaoCerta,
-    .questaoErrada,
-    .resultado {
-        padding: 18px;
-    }
-
-    .progresso {
-        padding: 12px 14px;
-    }
-
-    .nota {
-        font-size: 2.8rem;
-    }
-}
-
-/* Botões "físicos": uma sombra sólida embaixo que afunda ao clicar */
-.alternativa,
-.alternativaEscolhida {
-    box-shadow: 0 3px 0 var(--borda);
-    transition: transform 0.1s, box-shadow 0.1s, background 0.2s, border-color 0.2s;
-}
-
-.alternativaEscolhida {
-    box-shadow: 0 3px 0 var(--azul);
-}
-
-.alternativa:active,
-.alternativaEscolhida:active {
-    box-shadow: 0 0 0 var(--borda);
-    transform: translateY(3px);
-}
-
-.alternativaCorreta {
-    box-shadow: 0 3px 0 #22c55e;
-}
-
-.alternativaErrada {
-    box-shadow: 0 3px 0 #ef4444;
-}
-
-.botao {
-    box-shadow: 0 4px 0 #8f5232;
-    transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
-}
-
-.botaoClaro {
-    box-shadow: 0 4px 0 #9fb6e6;
-    transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
-}
-
-.botao:active,
-.botaoClaro:active {
-    box-shadow: 0 0 0 transparent;
-    transform: translateY(4px);
-}
-
-/* Navegação entre as questões */
 .navegacao {
     display: flex;
     align-items: center;
@@ -339,19 +367,69 @@
     width: 100%;
 }
 
+.botao,
+.botaoClaro,
+.botaoContornoBranco {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: center;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .navegacao .botao {
     align-self: auto;
+}
+
+.botao {
+    background:
+        linear-gradient(rgba(37, 99, 235, 0.72), rgba(37, 99, 235, 0.72)),
+        url('/textura-azul.webp') center / 400px;
+    color: var(--branco);
+}
+
+.botao svg {
+    transition: transform 0.3s;
+}
+
+.botao:hover svg {
+    transform: translateX(4px);
+}
+
+.botaoClaro {
+    background: var(--branco);
+    color: #0b1220;
+}
+
+.botaoClaro:hover {
+    background: #e8effd;
+}
+
+.botaoContornoBranco {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: transparent;
+    color: var(--branco);
+}
+
+.botaoContornoBranco:hover {
+    border-color: var(--branco);
 }
 
 .botaoVoltar {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 20px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
+    padding: 13px 20px;
+    border: 1px solid #c9ced6;
+    border-radius: 5px;
     background: var(--branco);
-    color: var(--texto);
+    color: #0b1220;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -359,4 +437,55 @@
 
 .botaoVoltar:hover {
     border-color: var(--azul-escuro);
+}
+
+@media (max-width: 600px) {
+    .inicio {
+        min-height: 0;
+        padding: 16px;
+        border-radius: 6px;
+    }
+
+    .inicioCartao {
+        padding: 22px;
+    }
+
+    .inicioCartao h2 {
+        font-size: 1.6rem;
+    }
+
+    .questao,
+    .questaoCerta,
+    .questaoErrada {
+        padding: 20px;
+    }
+
+    .resultado {
+        padding: 28px 18px;
+    }
+
+    .progresso {
+        top: 72px;
+        padding: 12px 14px;
+    }
+
+    .bolinha,
+    .bolinhaAtual,
+    .bolinhaRespondida {
+        width: 26px;
+        height: 26px;
+        font-size: 0.7rem;
+    }
+
+    .enunciado {
+        font-size: 1rem;
+    }
+
+    .nota {
+        font-size: 3.6rem;
+    }
+
+    .botao {
+        padding: 13px 20px;
+    }
 }

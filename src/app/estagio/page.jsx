@@ -1,345 +1,269 @@
-import TopoPagina from '@/components/TopoPagina';
-import {
-  Briefcase,
-  Search,
-  FileText,
-  Scale,
-  CheckCircle2,
-  ClipboardCheck,
-  GraduationCap,
-  ExternalLink,
-} from 'lucide-react';
+import { Briefcase, ClipboardCheck, ExternalLink, Search } from 'lucide-react';
 import styles from './page.module.css';
 
 export default function Estagio() {
-  return (
-    <>
-      <TopoPagina
-        titulo="Estágio"
-        subtitulo="O que é, como funciona e como conseguir o seu."
-      />
-
-      <main className={`container ${styles.conteudo}`}>
-        <section className={styles.secao}>
-          <h2 className={styles.tituloSecao}>Entenda como funciona</h2>
-          <p className={styles.subtituloSecao}>
-            O estágio é uma atividade supervisionada em que o estudante aplica,
-            em um ambiente de trabalho, o que aprendeu na escola.
-          </p>
-
-          <div className={styles.grade}>
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeBox}>
-                <Briefcase size={22} />
-              </div>
-              <h3 className={styles.tituloCard}>O que é estágio</h3>
-              <p className={styles.textoCard}>
-                É uma ótima forma de ganhar experiência, conhecer a rotina de
-                uma profissão e descobrir em qual área você mais gosta de
-                trabalhar. Muitas vezes, um bom estágio vira a primeira
-                contratação.
-              </p>
-
-              <h4 className={styles.subtituloCard}>
-                Obrigatório e não obrigatório
-              </h4>
-              <ul className={styles.lista}>
-                <li>
-                  <strong>Obrigatório:</strong> faz parte do curso e é
-                  necessário para receber o diploma.
-                </li>
-                <li>
-                  <strong>Não obrigatório:</strong> é opcional e feito por
-                  escolha do estudante, para ganhar experiência.
-                </li>
-              </ul>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeBox}>
-                <Search size={22} />
-              </div>
-              <h3 className={styles.tituloCard}>Onde procurar</h3>
-              <ul className={styles.lista}>
-                <li>
-                  <strong>CIEE:</strong> divulga vagas de estágio e de
-                  aprendizagem.{' '}
-                  <a
-                    href="https://portal.ciee.org.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkExterno}
-                  >
-                    Acessar site <ExternalLink size={14} />
-                  </a>
-                </li>
-                <li>
-                  <strong>Nube:</strong> reúne oportunidades em várias áreas.{' '}
-                  <a
-                    href="https://www.nube.com.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkExterno}
-                  >
-                    Acessar site <ExternalLink size={14} />
-                  </a>
-                </li>
-                <li>
-                  <strong>SENAI-SP:</strong> oferece cursos técnicos e de
-                  aprendizagem e mantém contato com empresas parceiras.{' '}
-                  <a
-                    href="https://www.sp.senai.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.linkExterno}
-                  >
-                    Acessar site <ExternalLink size={14} />
-                  </a>
-                </li>
-                <li>
-                  <strong>Empresas:</strong> muitas divulgam as vagas na própria
-                  página de carreiras.
-                </li>
-              </ul>
-            </article>
-
-            <article className={styles.cardCinza}>
-              <div className={styles.iconeBox}>
-                <FileText size={22} />
-              </div>
-              <h3 className={styles.tituloCard}>
-                O português no processo seletivo
-              </h3>
-              <ul className={styles.lista}>
-                <li>
-                  <strong>Currículo:</strong> revise a ortografia, a acentuação
-                  e a pontuação. Um erro de português pode eliminar um candidato
-                  logo na primeira etapa.
-                </li>
-                <li>
-                  <strong>Entrevista:</strong> organize as ideias antes de
-                  responder, fale com calma e evite gírias.
-                </li>
-                <li>
-                  <strong>E-mails:</strong> escreva mensagens curtas, educadas e
-                  sem abreviações como &quot;vc&quot; e &quot;tb&quot;.
-                </li>
-                <li>
-                  <strong>Testes de redação:</strong> algumas empresas pedem um
-                  texto curto. Leia o tema com atenção e revise antes de
-                  entregar.
-                </li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className={styles.secao}>
-          <div className={styles.cardAzul}>
-            <div className={styles.cabecalhoCard}>
-              <div className={styles.iconeAzul}>
-                <Scale size={24} />
-              </div>
-              <div>
-                <h2 className={styles.tituloAzul}>
-                  O que diz a lei (Lei nº 11.788/2008)
-                </h2>
-                <p className={styles.subtituloAzul}>
-                  O estágio é regulamentado pela Lei nº 11.788/2008, conhecida
-                  como Lei do Estágio. Os principais pontos são:
+    return (
+        <main className="container">
+            <section className="topo">
+                <h1>Seu primeiro passo no mercado de trabalho</h1>
+                <p>
+                    O estágio é uma atividade supervisionada em que você aplica, num ambiente de trabalho, o que
+                    aprendeu na escola. Muitas vezes, um bom estágio vira a primeira contratação.
                 </p>
-              </div>
-            </div>
+            </section>
 
-            <div className={styles.grade}>
-              <div className={styles.itemLei}>
-                <CheckCircle2 size={18} className={styles.iconeLista} />
-                <div>
-                  <strong className={styles.destaqueLei}>Carga horária</strong>
-                  <p className={styles.textoLei}>
-                    Até 6 horas por dia e 30 horas por semana para estudantes do
-                    ensino médio e de cursos técnicos.
-                  </p>
+            <section
+                className="vitrine"
+                style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.45)), url(/fotos/estagio.webp)' }}
+            >
+                <div className="vitrineCartao">
+                    <span className="etiqueta"><Briefcase size={16} /> Por que fazer estágio</span>
+                    <h2>Experiência, rotina de verdade e a chance de descobrir sua área</h2>
+                    <p>E tudo isso com a Lei do Estágio garantindo os seus direitos.</p>
                 </div>
-              </div>
+            </section>
 
-              <div className={styles.itemLei}>
-                <CheckCircle2 size={18} className={styles.iconeLista} />
-                <div>
-                  <strong className={styles.destaqueLei}>Bolsa</strong>
-                  <p className={styles.textoLei}>
-                    No estágio não obrigatório, a bolsa e o auxílio-transporte
-                    são obrigatórios. No obrigatório, eles são opcionais.
-                  </p>
+            <nav className="indice">
+                <span>Nesta página:</span>
+                <a href="#funciona">Como funciona</a>
+                <a href="#seletivo">Processo seletivo</a>
+                <a href="#lei">A lei</a>
+                <a href="#senai">SENAI Valinhos</a>
+                <a href="#referencias">Referências</a>
+            </nav>
+
+            <section id="funciona" className="secao">
+                <div className="secaoTopo">
+                    <h2>Entenda como funciona</h2>
                 </div>
-              </div>
 
-              <div className={styles.itemLei}>
-                <CheckCircle2 size={18} className={styles.iconeLista} />
-                <div>
-                  <strong className={styles.destaqueLei}>Contrato</strong>
-                  <p className={styles.textoLei}>
-                    O estágio é formalizado pelo Termo de Compromisso de
-                    Estágio, assinado pelo estudante, pela empresa e pela
-                    escola.
-                  </p>
+                <div className={styles.grade2}>
+                    <article className="cartaoClaro">
+                        <span className="icone"><Briefcase size={22} /></span>
+                        <h3>Obrigatório ou não obrigatório</h3>
+                        <ul className={styles.checks}>
+                            <li><strong>Obrigatório:</strong> faz parte do curso e é necessário para receber o diploma.</li>
+                            <li><strong>Não obrigatório:</strong> é opcional, feito por escolha do estudante para ganhar experiência.</li>
+                        </ul>
+                    </article>
+
+                    <article className="cartaoBranco">
+                        <span className="icone"><Search size={22} /></span>
+                        <h3>Onde procurar</h3>
+                        <ul className={styles.checks}>
+                            <li>
+                                <strong>CIEE:</strong> vagas de estágio e de aprendizagem.{' '}
+                                <a href="https://portal.ciee.org.br/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                                    Acessar <ExternalLink size={13} />
+                                </a>
+                            </li>
+                            <li>
+                                <strong>Nube:</strong> oportunidades em várias áreas.{' '}
+                                <a href="https://www.nube.com.br/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                                    Acessar <ExternalLink size={13} />
+                                </a>
+                            </li>
+                            <li>
+                                <strong>SENAI-SP:</strong> cursos técnicos e contato com empresas parceiras.{' '}
+                                <a href="https://www.sp.senai.br/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+                                    Acessar <ExternalLink size={13} />
+                                </a>
+                            </li>
+                            <li><strong>Empresas:</strong> muitas divulgam vagas na própria página de carreiras.</li>
+                        </ul>
+                    </article>
                 </div>
-              </div>
+            </section>
 
-              <div className={styles.itemLei}>
-                <CheckCircle2 size={18} className={styles.iconeLista} />
+            <section id="seletivo" className="secao dividido">
+                <img src="/fotos/anotacoes.webp" alt="Mão escrevendo anotações ao lado de um notebook" />
+
                 <div>
-                  <strong className={styles.destaqueLei}>Recesso</strong>
-                  <p className={styles.textoLei}>
-                    30 dias de descanso a cada ano de estágio, de preferência
-                    nas férias escolares. Se o estágio durar menos de um ano, o
-                    recesso é proporcional.
-                  </p>
+                    <div className="secaoTopo">
+                        <div>
+                            <h2>O português no processo seletivo</h2>
+                            <p>Um erro de português pode eliminar um candidato logo na primeira etapa.</p>
+                        </div>
+                    </div>
+
+                    <div className="lista">
+                        <div className="itemLista">
+                            <span className="numero">01</span>
+                            <div>
+                                <h3>Currículo</h3>
+                                <p>Revise a ortografia, a acentuação e a pontuação antes de enviar.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">02</span>
+                            <div>
+                                <h3>Entrevista</h3>
+                                <p>Organize as ideias antes de responder, fale com calma e evite gírias.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">03</span>
+                            <div>
+                                <h3>E-mails</h3>
+                                <p>Mensagens curtas, educadas e sem abreviações como &quot;vc&quot; e &quot;tb&quot;.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">04</span>
+                            <div>
+                                <h3>Teste de redação</h3>
+                                <p>Algumas empresas pedem um texto curto. Leia o tema com atenção e revise antes de entregar.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
+            </section>
 
-              <div className={styles.itemLei}>
-                <CheckCircle2 size={18} className={styles.iconeLista} />
-                <div>
-                  <strong className={styles.destaqueLei}>Duração</strong>
-                  <p className={styles.textoLei}>
-                    O estágio na mesma empresa pode durar no máximo 2 anos.
-                  </p>
+            <section id="lei" className="secao">
+                <div className="secaoTopo">
+                    <div>
+                        <h2>O que diz a lei</h2>
+                        <p>O estágio é regulamentado pela Lei nº 11.788/2008, a Lei do Estágio. Os principais pontos são:</p>
+                    </div>
+                    <a
+                        href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="botaoContorno"
+                    >
+                        Ler a lei <ExternalLink size={16} />
+                    </a>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <section className={styles.secao}>
-          <article className={styles.cardCinza}>
-            <div className={styles.cabecalhoCard}>
-              <div className={styles.iconeBox}>
-                <ClipboardCheck size={22} />
-              </div>
-              <div>
-                <h2 className={styles.tituloSecao}>
-                  Checklist antes de se candidatar
-                </h2>
-                <p className={styles.subtituloSemMargem}>
-                  Confira estes pontos essenciais antes de enviar seu currículo:
-                </p>
-              </div>
-            </div>
+                <div className="portal">
+                    <div className="lista">
+                        <div className="itemLista">
+                            <span className="numero">01</span>
+                            <div>
+                                <h3>Carga horária</h3>
+                                <p>Até 6 horas por dia e 30 horas por semana para estudantes do ensino médio e de cursos técnicos.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">02</span>
+                            <div>
+                                <h3>Bolsa</h3>
+                                <p>No estágio não obrigatório, a bolsa e o auxílio-transporte são obrigatórios. No obrigatório, são opcionais.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">03</span>
+                            <div>
+                                <h3>Contrato</h3>
+                                <p>O Termo de Compromisso de Estágio é assinado pelo estudante, pela empresa e pela escola.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">04</span>
+                            <div>
+                                <h3>Recesso</h3>
+                                <p>30 dias de descanso a cada ano de estágio, de preferência nas férias escolares. Se durar menos de um ano, é proporcional.</p>
+                            </div>
+                        </div>
+                        <div className="itemLista">
+                            <span className="numero">05</span>
+                            <div>
+                                <h3>Duração</h3>
+                                <p>O estágio na mesma empresa pode durar no máximo 2 anos.</p>
+                            </div>
+                        </div>
+                    </div>
 
-            <ul className={styles.listaChecklist}>
-              <li>
-                <CheckCircle2 size={18} className={styles.iconeCheck} />
-                <span>Currículo atualizado e revisado.</span>
-              </li>
-              <li>
-                <CheckCircle2 size={18} className={styles.iconeCheck} />
-                <span>Carga horária compatível com os horários do curso.</span>
-              </li>
-              <li>
-                <CheckCircle2 size={18} className={styles.iconeCheck} />
-                <span>Valor da bolsa e do auxílio-transporte conferidos.</span>
-              </li>
-              <li>
-                <CheckCircle2 size={18} className={styles.iconeCheck} />
-                <span>Atividades da vaga relacionadas ao seu curso.</span>
-              </li>
-              <li>
-                <CheckCircle2 size={18} className={styles.iconeCheck} />
-                <span>Pesquisa sobre a empresa feita antes da entrevista.</span>
-              </li>
-            </ul>
-          </article>
-        </section>
+                    <aside className="lateral">
+                        <div className="cartaoAzul">
+                            <span className="etiqueta"><ClipboardCheck size={16} /> Antes de se candidatar</span>
+                            <h3>Confira estes pontos</h3>
+                            <ul className={styles.checks}>
+                                <li>Currículo atualizado e revisado.</li>
+                                <li>Carga horária compatível com os horários do curso.</li>
+                                <li>Valor da bolsa e do auxílio-transporte conferidos.</li>
+                                <li>Atividades da vaga relacionadas ao seu curso.</li>
+                                <li>Pesquisa sobre a empresa feita antes da entrevista.</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </section>
 
-        <section className={styles.secao}>
-          <div className={styles.cardBranco}>
-            <div className={styles.cabecalhoCard}>
-              <div className={styles.iconeBox}>
-                <GraduationCap size={24} />
-              </div>
-              <div>
-                <h2 className={styles.tituloSecao}>
-                  Estágio nos cursos do SENAI Valinhos
-                </h2>
-                <p className={styles.subtituloSemMargem}>
-                  Os alunos dos cursos técnicos do SENAI Valinhos, como
-                  Desenvolvimento de Sistemas, Mecânica e Eletroeletrônica,
-                  também podem fazer estágio. Em todos eles, o português aparece
-                  o tempo todo:
-                </p>
-              </div>
-            </div>
+            <section id="senai" className="secao">
+                <div className="secaoTopo">
+                    <div>
+                        <h2>Estágio nos cursos do SENAI Valinhos</h2>
+                        <p>
+                            Os alunos dos cursos técnicos do SENAI Valinhos também podem fazer estágio. Em todos eles, o
+                            português aparece o tempo todo.
+                        </p>
+                    </div>
+                </div>
 
-            <div className={styles.gradeDupla}>
-              <div className={styles.blocoArea}>
-                <h3 className={styles.tituloArea}>
-                  Desenvolvimento de Sistemas
-                </h3>
-                <p className={styles.textoCard}>
-                  Escrever a documentação de um programa, registrar os erros
-                  encontrados nos testes e explicar o sistema para quem vai
-                  usá-lo.
-                </p>
-              </div>
+                <div className={styles.grade2}>
+                    <article className="cartaoBranco">
+                        <span className="etiqueta">Desenvolvimento de Sistemas</span>
+                        <h3>Documentar e explicar</h3>
+                        <p>
+                            Escrever a documentação de um programa, registrar os erros encontrados nos testes e explicar
+                            o sistema para quem vai usá-lo.
+                        </p>
+                    </article>
+                    <article className="cartaoBranco">
+                        <span className="etiqueta">Mecânica e Eletroeletrônica</span>
+                        <h3>Registrar e interpretar</h3>
+                        <p>
+                            Preencher ordens de serviço, relatar a manutenção realizada e interpretar manuais e normas
+                            técnicas.
+                        </p>
+                    </article>
+                    <article className="cartaoAzul">
+                        <span className="etiqueta">No fim do estágio</span>
+                        <h3>O relatório</h3>
+                        <p>
+                            Muitas vezes o estudante entrega um relatório com as atividades realizadas e o que aprendeu.
+                            Um texto organizado e sem erros valoriza todo o trabalho feito.
+                        </p>
+                    </article>
+                    <article className="cartaoClaro">
+                        <span className="etiqueta">Não confunda</span>
+                        <h3>Jovem Aprendiz</h3>
+                        <p>
+                            A aprendizagem industrial (Lei nº 10.097/2000) é diferente do estágio: o aprendiz tem
+                            contrato de trabalho e estuda no SENAI ao mesmo tempo.
+                        </p>
+                    </article>
+                </div>
+            </section>
 
-              <div className={styles.blocoArea}>
-                <h3 className={styles.tituloArea}>
-                  Mecânica e Eletroeletrônica
-                </h3>
-                <p className={styles.textoCard}>
-                  Preencher ordens de serviço, relatar a manutenção realizada e
-                  interpretar manuais e normas técnicas.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.notasSenai}>
-              <p className={styles.textoCard}>
-                No fim do estágio, muitas vezes o estudante precisa entregar um{' '}
-                <strong>relatório</strong>, descrevendo as atividades realizadas
-                e o que aprendeu. Um texto organizado e sem erros valoriza todo
-                o trabalho feito.
-              </p>
-              <p className={styles.textoCard}>
-                No SENAI também é comum a{' '}
-                <strong>aprendizagem industrial</strong> (Jovem Aprendiz),
-                regulamentada pela Lei nº 10.097/2000. Ela é diferente do
-                estágio: o aprendiz tem contrato de trabalho e estuda no SENAI
-                ao mesmo tempo.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.referencias}>
-          <h3 className={styles.tituloReferencias}>Referências</h3>
-          <ul className={styles.listaReferencias}>
-            <li>
-              BRASIL. Lei nº 11.788, de 25 de setembro de 2008.{' '}
-              <a
-                href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.linkExterno}
-              >
-                Acessar texto da lei <ExternalLink size={14} />
-              </a>
-            </li>
-            <li>
-              BRASIL. Lei nº 10.097, de 19 de dezembro de 2000.{' '}
-              <a
-                href="https://www.planalto.gov.br/ccivil_03/leis/l10097.htm"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.linkExterno}
-              >
-                Acessar texto da lei <ExternalLink size={14} />
-              </a>
-            </li>
-          </ul>
-        </section>
-      </main>
-    </>
-  );
+            <section id="referencias" className={styles.referencias}>
+                <h2>Referências</h2>
+                <ul>
+                    <li>
+                        BRASIL. Lei nº 11.788, de 25 de setembro de 2008.{' '}
+                        <a
+                            href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.link}
+                        >
+                            Texto da lei <ExternalLink size={13} />
+                        </a>
+                    </li>
+                    <li>
+                        BRASIL. Lei nº 10.097, de 19 de dezembro de 2000.{' '}
+                        <a
+                            href="https://www.planalto.gov.br/ccivil_03/leis/l10097.htm"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.link}
+                        >
+                            Texto da lei <ExternalLink size={13} />
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    );
 }

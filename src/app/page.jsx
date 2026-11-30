@@ -11,7 +11,6 @@ function dataCurta(data) {
     return data.toLocaleDateString('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 }
 
-// Notícias do banco: 3 em destaque nos cartões e mais 5 na lista ao lado do simulado
 async function NoticiasDaHome() {
     await connection();
     const noticias = await NoticiaModel.buscarTodos();
@@ -32,7 +31,6 @@ async function NoticiasDaHome() {
                 </div>
 
                 <div className={styles.destaques}>
-                    {/* Cartão 1: a foto da notícia ocupa o fundo */}
                     <a
                         href={`/noticias/${primeira.id}`}
                         className={styles.destaqueFoto}
@@ -42,7 +40,6 @@ async function NoticiasDaHome() {
                         <h3>{primeira.titulo}</h3>
                     </a>
 
-                    {/* Cartão 2: cinza-claro, com a foto em cima */}
                     <a href={`/noticias/${segunda.id}`} className={styles.destaqueClaro}>
                         <img src={segunda.urlImagem} alt={segunda.titulo} className={styles.destaqueImagem} />
                         <span className={styles.data}>{dataCurta(segunda.dataPublicacao)}</span>
@@ -53,7 +50,6 @@ async function NoticiasDaHome() {
                         </span>
                     </a>
 
-                    {/* Cartão 3: azul, com a foto em cima */}
                     <a href={`/noticias/${terceira.id}`} className={styles.destaqueEscuro}>
                         <img src={terceira.urlImagem} alt={terceira.titulo} className={styles.destaqueImagem} />
                         <span className={styles.data}>{dataCurta(terceira.dataPublicacao)}</span>
@@ -66,7 +62,6 @@ async function NoticiasDaHome() {
                 </div>
             </section>
 
-            {/* Lista de notícias à esquerda e a coluna lateral à direita, como num portal */}
             <section className={`container ${styles.secao} ${styles.portal}`}>
                 <div>
                     <h2 className={styles.subtitulo}>Mais notícias</h2>
@@ -110,7 +105,6 @@ async function NoticiasDaHome() {
                         <a href="/dicas">Ver todas as dicas</a>
                     </div>
 
-                    {/* Videoaula em destaque, tocando direto no cartão (completa a coluna até o fim da lista) */}
                     <div className={styles.cartaoVideo}>
                         <div className={styles.videoCapa}>
                             <iframe
@@ -137,7 +131,6 @@ async function NoticiasDaHome() {
 export default function Home() {
     return (
         <main>
-            {/* Título grande e centralizado */}
             <section className={`container ${styles.topo}`}>
                 <h1>Tudo sobre Língua Portuguesa em um só lugar</h1>
                 <p>
@@ -148,7 +141,6 @@ export default function Home() {
                 </a>
             </section>
 
-            {/* Bloco arredondado com a foto de livros e o cartão da vírgula */}
             <section className="container">
                 <div className={styles.vitrine}>
                     <div className={styles.vitrineCartao}>
@@ -157,7 +149,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Vestibulares das questões do simulado */}
             <section className={`container ${styles.vestibulares}`}>
                 <p>Questões dos principais vestibulares do país</p>
                 <div>
@@ -174,7 +165,6 @@ export default function Home() {
                 <NoticiasDaHome />
             </Suspense>
 
-            {/* Cartões com foto e botão "+" */}
             <section className={`container ${styles.secao}`}>
                 <div className={styles.secaoTopo}>
                     <h2>Explore o portal</h2>
@@ -182,7 +172,7 @@ export default function Home() {
                 <div className={styles.explore}>
                     <a href="/dicas" className={styles.exploreCard}>
                         <div className={styles.exploreFoto}>
-                            <img src="/noticias/livros-mortatti.webp" alt="" />
+                            <img src="/fotos/dicas.webp" alt="" />
                             <span><Plus size={18} /></span>
                         </div>
                         <h3>Dicas</h3>
@@ -190,7 +180,7 @@ export default function Home() {
                     </a>
                     <a href="/carreiras" className={styles.exploreCard}>
                         <div className={styles.exploreFoto}>
-                            <img src="/noticias/placa-machado-de-assis.webp" alt="" />
+                            <img src="/fotos/carreiras.webp" alt="" />
                             <span><Plus size={18} /></span>
                         </div>
                         <h3>Carreiras</h3>
@@ -198,7 +188,7 @@ export default function Home() {
                     </a>
                     <a href="/estagio" className={styles.exploreCard}>
                         <div className={styles.exploreFoto}>
-                            <img src="/noticias/parede-de-livros.webp" alt="" />
+                            <img src="/fotos/estagio.webp" alt="" />
                             <span><Plus size={18} /></span>
                         </div>
                         <h3>Estágio</h3>
@@ -206,7 +196,7 @@ export default function Home() {
                     </a>
                     <a href="/videos" className={styles.exploreCard}>
                         <div className={styles.exploreFoto}>
-                            <img src="/noticias/enem-2026-cadernos.webp" alt="" />
+                            <img src="/fotos/videos.webp" alt="" />
                             <span><Plus size={18} /></span>
                         </div>
                         <h3>Vídeos</h3>

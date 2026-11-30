@@ -1,15 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, CircleCheck, CircleX, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CircleCheck, CircleX, Lightbulb, RotateCcw } from 'lucide-react';
 import styles from './Simulado.module.css';
 
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 
 export default function Simulado({ questoes }) {
-    // respostas guarda a letra escolhida em cada questão: { 3: 'B', 7: 'E', ... }
+    const [comecou, setComecou] = useState(false);
     const [respostas, setRespostas] = useState({});
-    // atual é a posição da questão que está na tela (0 = primeira)
     const [atual, setAtual] = useState(0);
     const [finalizado, setFinalizado] = useState(false);
     const [aviso, setAviso] = useState('');
@@ -19,13 +18,16 @@ export default function Simulado({ questoes }) {
     const porcentagem = Math.round((acertos / questoes.length) * 100);
     const ultima = atual === questoes.length - 1;
 
-    // Respondendo: só a questão atual. Depois de finalizar: todas, para revisar.
     const naTela = finalizado ? questoes : [questoes[atual]];
 
     function escolher(idQuestao, letra) {
         if (finalizado) return;
-        // Usa o valor anterior para não perder respostas em cliques rápidos
         setRespostas((anteriores) => ({ ...anteriores, [idQuestao]: letra }));
+        setAviso('');
+    }
+
+    function irPara(posicao) {
+        setAtual(posicao);
         setAviso('');
     }
 
@@ -34,20 +36,14 @@ export default function Simulado({ questoes }) {
             setAviso('Escolha uma alternativa para avançar.');
             return;
         }
-        setAtual(atual + 1);
-        setAviso('');
-    }
-
-    function voltar() {
-        setAtual(atual - 1);
-        setAviso('');
+        irPara(atual + 1);
     }
 
     function finalizar() {
         const faltam = questoes.length - respondidas;
 
         if (faltam > 0) {
-            setAviso(`Ainda ${faltam === 1 ? 'falta 1 questão' : `faltam ${faltam} questões`}. Responda todas para ver o resultado.`);
+            setAviso(`Ainda ${faltam === 1 ? 'falta 1 questão' : `faltam ${faltam} questões`}. Use os números acima para voltar nelas.`);
             return;
         }
 
@@ -63,13 +59,32 @@ export default function Simulado({ questoes }) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    if (!comecou) {
+        return (
+            <section className={styles.inicio}>
+                <div className={styles.inicioCartao}>
+                    <span className={styles.etiqueta}><Lightbulb size={16} /> Como funciona</span>
+                    <h2>Pronto para começar?</h2>
+                    <ul>
+                        <li>{questoes.length} questões de vestibular, uma por vez.</li>
+                        <li>Você pode voltar e trocar a resposta quando quiser.</li>
+                        <li>No final, vê a nota e a explicação de cada questão.</li>
+                    </ul>
+                    <button className={styles.botao} onClick={() => setComecou(true)}>
+                        Começar o simulado <ArrowRight size={18} />
+                    </button>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <div className={styles.simulado}>
             {finalizado ? (
                 <section className={styles.resultado}>
                     <p className={styles.rotulo}>Seu resultado</p>
                     <p className={styles.nota}>
-                        {acertos} <span>de {questoes.length}</span>
+                        {acertos}<span>/{questoes.length}</span>
                     </p>
                     <p className={styles.mensagem}>
                         {porcentagem >= 70
@@ -78,20 +93,58 @@ export default function Simulado({ questoes }) {
                               ? 'Bom resultado! Revise as explicações das questões que errou.'
                               : 'Continue estudando! Leia as explicações abaixo para entender cada resposta.'}
                     </p>
-                    <button className={styles.botaoClaro} onClick={refazer}>
-                        <RotateCcw size={18} /> Refazer o simulado
-                    </button>
+
+                    <div className={styles.placar}>
+                        <div>
+                            <strong>{acertos}</strong>
+                            <span>acertos</span>
+                        </div>
+                        <div>
+                            <strong>{questoes.length - acertos}</strong>
+                            <span>erros</span>
+                        </div>
+                        <div>
+                            <strong>{porcentagem}%</strong>
+                            <span>de aproveitamento</span>
+                        </div>
+                    </div>
+
+                    <div className={styles.acoes}>
+                        <button className={styles.botaoClaro} onClick={refazer}>
+                            <RotateCcw size={18} /> Refazer o simulado
+                        </button>
+                        <a href="/dicas" className={styles.botaoContornoBranco}>
+                            Ver as dicas <ArrowRight size={18} />
+                        </a>
+                    </div>
                 </section>
             ) : (
-                <div className={styles.progresso}>
+                <nav className={styles.progresso} aria-label="Questões do simulado">
                     <p>
-                        Questão <strong>{atual + 1}</strong> de {questoes.length}
+                        Questão <strong>{atual + 1}</strong> de {questoes.length} · {respondidas} respondidas
                     </p>
-                    <div className={styles.barra}>
-                        <div style={{ width: `${((atual + 1) / questoes.length) * 100}%` }}></div>
+                    <div className={styles.bolinhas}>
+                        {questoes.map((questao, i) => (
+                            <button
+                                key={questao.id}
+                                onClick={() => irPara(i)}
+                                className={
+                                    i === atual
+                                        ? styles.bolinhaAtual
+                                        : respostas[questao.id]
+                                          ? styles.bolinhaRespondida
+                                          : styles.bolinha
+                                }
+                                aria-label={`Ir para a questão ${i + 1}`}
+                            >
+                                {i + 1}
+                            </button>
+                        ))}
                     </div>
-                </div>
+                </nav>
             )}
+
+            {finalizado ? <h2 className={styles.tituloRevisao}>Revise suas respostas</h2> : null}
 
             {naTela.map((questao, i) => {
                 const indice = finalizado ? i : atual;
@@ -171,7 +224,7 @@ export default function Simulado({ questoes }) {
                     {aviso ? <p className={styles.aviso}>{aviso}</p> : null}
                     <div className={styles.navegacao}>
                         {atual > 0 ? (
-                            <button className={styles.botaoVoltar} onClick={voltar}>
+                            <button className={styles.botaoVoltar} onClick={() => irPara(atual - 1)}>
                                 <ArrowLeft size={18} /> Anterior
                             </button>
                         ) : (

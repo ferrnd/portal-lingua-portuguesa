@@ -1,3 +1,150 @@
-.pagina {
-    padding-top: 56px;
+.data {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.manchete {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.mancheteFoto {
+    overflow: hidden;
+    min-height: 420px;
+    border-radius: 8px;
+}
+
+.mancheteFoto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.manchete:hover .mancheteFoto img {
+    transform: scale(1.03);
+}
+
+.manchete :global(.cartaoClaro) {
+    justify-content: center;
+    padding: 36px;
+}
+
+.manchete h2 {
+    margin-top: 12px;
+    color: #0b1220;
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.manchete:hover h2,
+.destaque:hover h3,
+.itemNoticia:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.destaque {
+    min-height: 320px;
+}
+
+.destaque img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 16px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.lerMais {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 20px;
+    font-weight: 700;
+}
+
+.itemNoticia {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.itemNoticia:last-child {
+    border-bottom: none;
+}
+
+.listaLarga {
+    margin-top: 22px;
+    border-top: 1px solid var(--borda);
+}
+
+.itemNoticia img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.itemNoticia .data {
+    color: var(--cinza);
+}
+
+.itemNoticia h3 {
+    margin-top: 6px;
+    color: #0b1220;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.itemNoticia p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 8px;
+    color: var(--cinza);
+    font-size: 0.93rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+@media (max-width: 1000px) {
+    :global(.dividido),
+        .manchete {
+        grid-template-columns: 1fr;
+    }
+
+    .mancheteFoto {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .manchete h2 {
+        font-size: 1.7rem;
+    }
+
+    .manchete :global(.cartaoClaro) {
+        padding: 24px;
+    }
+
+    .itemNoticia {
+        grid-template-columns: 110px 1fr;
+        gap: 14px;
+    }
+
+    .itemNoticia h3 {
+        font-size: 1.05rem;
+    }
+
+    .itemNoticia p {
+        display: none;
+    }
 }
