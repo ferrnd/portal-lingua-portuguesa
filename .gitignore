@@ -47,3 +47,6 @@ prisma/migrations/
 # Cypress (vídeos e prints são gerados a cada execução)
 /cypress/videos
 /cypress/screenshots
+
+# Gerado sozinho pelo next dev
+AGENTS.md
