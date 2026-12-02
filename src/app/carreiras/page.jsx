@@ -17,6 +17,10 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 
+export const metadata = {
+    title: 'Carreiras',
+};
+
 export default function Carreiras() {
     return (
         <main className="container">
@@ -55,65 +59,76 @@ export default function Carreiras() {
                     </div>
                 </div>
 
-                <div className="grade3">
-                    <article className="cartaoClaro">
-                        <span className="icone"><GraduationCap size={22} /></span>
-                        <h3>Professor de Língua Portuguesa</h3>
-                        <p>Ensina gramática, redação e literatura em escolas e cursos.</p>
-                        <span className={styles.rodapeCartao}>Formação: Licenciatura em Letras</span>
-                    </article>
+                <div className={styles.profissoes}>
+                    <div className={styles.ladoFoto}>
+                        <article
+                            className="cartaoFoto"
+                            style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.88)), url(/fotos/noticias.webp)' }}
+                        >
+                            <span className="etiqueta"><Newspaper size={16} /> Jornalista</span>
+                            <h3>Apura fatos, entrevista pessoas e escreve notícias e reportagens</h3>
+                            <p>Formação: Jornalismo</p>
+                        </article>
 
-                    <article className="cartaoBranco">
-                        <span className="icone"><FileCheck2 size={22} /></span>
-                        <h3>Revisor de textos</h3>
-                        <p>Corrige erros e deixa os textos mais claros em editoras, jornais e empresas.</p>
-                        <span className={styles.rodapeCartao}>Formação: Letras, Jornalismo ou Comunicação</span>
-                    </article>
+                        <article className="cartaoAzul">
+                            <span className="etiqueta">Por conta própria</span>
+                            <h3>Muitos trabalham como autônomos</h3>
+                            <p>
+                                Principalmente revisores, tradutores e redatores, que atendem vários clientes ao mesmo tempo.
+                            </p>
+                        </article>
+                    </div>
 
-                    <article className="cartaoClaro">
-                        <span className="icone"><Languages size={22} /></span>
-                        <h3>Tradutor e intérprete</h3>
-                        <p>Traduz textos e falas de outros idiomas, inclusive em Libras.</p>
-                        <span className={styles.rodapeCartao}>Formação: Letras ou curso específico de Libras</span>
-                    </article>
-
-                    <article
-                        className={`cartaoFoto ${styles.largo}`}
-                        style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.88)), url(/fotos/noticias.webp)' }}
-                    >
-                        <span className="etiqueta"><Newspaper size={16} /> Jornalista</span>
-                        <h3>Apura fatos, entrevista pessoas e escreve notícias e reportagens</h3>
-                        <p>Formação: Jornalismo</p>
-                    </article>
-
-                    <article className="cartaoBranco">
-                        <span className="icone"><PenTool size={22} /></span>
-                        <h3>Redator</h3>
-                        <p>Cria textos para sites, redes sociais e campanhas de propaganda.</p>
-                        <span className={styles.rodapeCartao}>Formação: Letras, Jornalismo ou Publicidade</span>
-                    </article>
-
-                    <article className="cartaoClaro">
-                        <span className="icone"><BookOpen size={22} /></span>
-                        <h3>Editor de livros</h3>
-                        <p>Acompanha a produção de um livro, do texto do autor até a publicação.</p>
-                        <span className={styles.rodapeCartao}>Formação: Letras, Editoração ou Jornalismo</span>
-                    </article>
-
-                    <article className="cartaoBranco">
-                        <span className="icone"><Search size={22} /></span>
-                        <h3>Linguista</h3>
-                        <p>Pesquisa como as línguas funcionam e mudam ao longo do tempo.</p>
-                        <span className={styles.rodapeCartao}>Formação: Letras, com mestrado ou doutorado</span>
-                    </article>
-
-                    <article className="cartaoAzul">
-                        <span className="etiqueta">Por conta própria</span>
-                        <h3>Muitos trabalham como autônomos</h3>
-                        <p>
-                            Principalmente revisores, tradutores e redatores, que atendem vários clientes ao mesmo tempo.
-                        </p>
-                    </article>
+                    <div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><GraduationCap size={20} /></span>
+                            <div>
+                                <h3>Professor de Língua Portuguesa</h3>
+                                <p>Ensina gramática, redação e literatura em escolas e cursos.</p>
+                            </div>
+                            <span className={styles.formacao}>Licenciatura em Letras</span>
+                        </div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><FileCheck2 size={20} /></span>
+                            <div>
+                                <h3>Revisor de textos</h3>
+                                <p>Corrige erros e deixa os textos mais claros em editoras, jornais e empresas.</p>
+                            </div>
+                            <span className={styles.formacao}>Letras, Jornalismo ou Comunicação</span>
+                        </div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><Languages size={20} /></span>
+                            <div>
+                                <h3>Tradutor e intérprete</h3>
+                                <p>Traduz textos e falas de outros idiomas, inclusive em Libras.</p>
+                            </div>
+                            <span className={styles.formacao}>Letras ou curso de Libras</span>
+                        </div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><PenTool size={20} /></span>
+                            <div>
+                                <h3>Redator</h3>
+                                <p>Cria textos para sites, redes sociais e campanhas de propaganda.</p>
+                            </div>
+                            <span className={styles.formacao}>Letras, Jornalismo ou Publicidade</span>
+                        </div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><BookOpen size={20} /></span>
+                            <div>
+                                <h3>Editor de livros</h3>
+                                <p>Acompanha a produção de um livro, do texto do autor até a publicação.</p>
+                            </div>
+                            <span className={styles.formacao}>Letras, Editoração ou Jornalismo</span>
+                        </div>
+                        <div className={styles.profissao}>
+                            <span className="icone"><Search size={20} /></span>
+                            <div>
+                                <h3>Linguista</h3>
+                                <p>Pesquisa como as línguas funcionam e mudam ao longo do tempo.</p>
+                            </div>
+                            <span className={styles.formacao}>Letras, com mestrado ou doutorado</span>
+                        </div>
+                    </div>
                 </div>
             </section>
 
