@@ -12,13 +12,15 @@ export default function Simulado({ questoes }) {
     const [atual, setAtual] = useState(0);
     const [finalizado, setFinalizado] = useState(false);
     const [aviso, setAviso] = useState('');
+    const [soErradas, setSoErradas] = useState(false);
 
     const respondidas = Object.keys(respostas).length;
     const acertos = questoes.filter((q) => respostas[q.id] === q.respostaCorreta).length;
     const porcentagem = Math.round((acertos / questoes.length) * 100);
     const ultima = atual === questoes.length - 1;
 
-    const naTela = finalizado ? questoes : [questoes[atual]];
+    const erradas = questoes.filter((q) => respostas[q.id] !== q.respostaCorreta);
+    const naTela = finalizado ? (soErradas ? erradas : questoes) : [questoes[atual]];
 
     function escolher(idQuestao, letra) {
         if (finalizado) return;
@@ -56,6 +58,7 @@ export default function Simulado({ questoes }) {
         setAtual(0);
         setFinalizado(false);
         setAviso('');
+        setSoErradas(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -79,7 +82,7 @@ export default function Simulado({ questoes }) {
     }
 
     return (
-        <div className={styles.simulado}>
+        <div className={finalizado ? styles.simulado : styles.simuladoComLateral}>
             {finalizado ? (
                 <section className={styles.resultado}>
                     <p className={styles.rotulo}>Seu resultado</p>
@@ -144,10 +147,19 @@ export default function Simulado({ questoes }) {
                 </nav>
             )}
 
-            {finalizado ? <h2 className={styles.tituloRevisao}>Revise suas respostas</h2> : null}
+            {finalizado ? (
+                <div className={styles.topoRevisao}>
+                    <h2 className={styles.tituloRevisao}>Revise suas respostas</h2>
+                    {erradas.length > 0 ? (
+                        <button className={styles.filtroRevisao} onClick={() => setSoErradas(!soErradas)}>
+                            {soErradas ? 'Mostrar todas' : `Revisar só as que errei (${erradas.length})`}
+                        </button>
+                    ) : null}
+                </div>
+            ) : null}
 
-            {naTela.map((questao, i) => {
-                const indice = finalizado ? i : atual;
+            {naTela.map((questao) => {
+                const indice = questoes.indexOf(questao);
                 const escolhida = respostas[questao.id];
                 const acertou = escolhida === questao.respostaCorreta;
 

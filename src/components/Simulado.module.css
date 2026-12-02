@@ -6,6 +6,29 @@
     margin: 0 auto;
 }
 
+.simuladoComLateral {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 20px 28px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.simuladoComLateral > * {
+    grid-column: 2;
+}
+
+.simuladoComLateral > .progresso {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.simuladoComLateral .bolinhas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
 .etiqueta {
     display: flex;
     align-items: center;
@@ -57,9 +80,6 @@
 }
 
 .progresso {
-    position: sticky;
-    top: 84px;
-    z-index: 5;
     padding: 16px 20px;
     border: 1px solid var(--borda);
     border-radius: 7px;
@@ -465,7 +485,6 @@
     }
 
     .progresso {
-        top: 72px;
         padding: 12px 14px;
     }
 
@@ -487,5 +506,51 @@
 
     .botao {
         padding: 13px 20px;
+    }
+}
+
+.topoRevisao {
+    display: flex;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topoRevisao .tituloRevisao {
+    margin: 0;
+}
+
+.filtroRevisao {
+    padding: 9px 16px;
+    border: 1px solid #c9ced6;
+    border-radius: 5px;
+    background: var(--branco);
+    color: #0b1220;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filtroRevisao:hover {
+    border-color: var(--azul-escuro);
+}
+
+@media (max-width: 1000px) {
+    .simuladoComLateral {
+        grid-template-columns: 1fr;
+        max-width: 820px;
+    }
+
+    .simuladoComLateral > *,
+    .simuladoComLateral > .progresso {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .simuladoComLateral .bolinhas {
+        display: flex;
     }
 }
