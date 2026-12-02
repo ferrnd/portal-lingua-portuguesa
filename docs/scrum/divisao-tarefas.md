@@ -25,15 +25,18 @@ O quadro completo, com todos os cartões e o histórico, está no [Trello da equ
 | Login com Clerk e proteção das rotas no back-end | Fernando | `src/proxy.js`, `src/lib/services/autenticacao.js` |
 | Painel administrativo com Ant Design e Toastify | Fernando | `src/app/admin` |
 | Protótipo visual do site | Yasmin | Protótipo usado como base do design |
-| Pesquisar e cadastrar as 15 notícias no seed | Rebeca | `prisma/seed.js` |
+| Pesquisar e cadastrar as 15 primeiras notícias no seed | Rebeca | `prisma/seed.js` |
 | Questões 1 a 15 do simulado | Piva | `prisma/seed.js` |
 | Questões 16 a 25 do simulado | Luiz | `prisma/seed.js` |
-| Selecionar os 15 vídeos | Tupi | `prisma/seed.js` |
+| Selecionar os 15 primeiros vídeos | Tupi | `prisma/seed.js` |
 | Texto da página Carreiras | Luiz | `conteudo/carreiras.md` |
 | Texto da página Estágio | Tupi | `conteudo/estagio.md` |
 | Texto da página Sobre nós | Equipe | `conteudo/sobre-nos.md` |
 | Fotos das notícias, créditos e LGPD (rostos borrados) | Fernando | `public/noticias/`, README |
 | Front-end: páginas, componentes e responsividade | Fernando | `src/app`, `src/components` |
+| Páginas Dicas, Carreiras e Estágio, a partir dos textos da equipe | Fernando | `src/app/dicas`, `src/app/carreiras`, `src/app/estagio` |
+| Página e componente do simulado | Fernando | `src/app/simulado`, `src/components/Simulado.jsx` |
+| Ampliar para 25 notícias, com mais texto, e 16 vídeos | Fernando | `prisma/seed.js` |
 | Publicação na Vercel | Fernando | Site no ar |
 | Teste automatizado com Cypress e banco de teste | Fernando | `cypress/`, `docs/testes/` |
 | Documentação (requisitos, backlog, decisões técnicas, testes) | Fernando | `docs/` |
@@ -42,5 +45,5 @@ O quadro completo, com todos os cartões e o histórico, está no [Trello da equ
 
 | Tarefa | Responsável |
 | ------ | ----------- |
-| Página do simulado | A definir |
-| Páginas Dicas, Carreiras e Estágio (montar a partir dos textos de `conteudo/`) | A definir |
+| Atas das reuniões | Equipe |
+| Ensaio da apresentação | Equipe |

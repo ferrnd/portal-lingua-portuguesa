@@ -18,10 +18,12 @@ Status: **Feito**, **Fazendo** ou **A fazer** (igual ao quadro do Trello).
 | H10 | Como estudante, quero abrir cada notícia em uma página própria, para ler o conteúdo completo e acessar a reportagem original. | Alta | Feito |
 | H11 | Como estudante, quero assistir a vídeos sobre gramática e literatura, para aprender de forma mais dinâmica. | Alta | Feito |
 | H12 | Como estudante, quero fazer um simulado e ver minha nota e as explicações, para treinar para o Enem e os vestibulares. | Alta | Feito |
-| H13 | Como estudante, quero ler dicas de estudo, para melhorar minha escrita e minha interpretação de texto. | Média | A fazer |
-| H14 | Como estudante do SENAI, quero conhecer carreiras ligadas ao português, para pensar no meu futuro profissional. | Média | A fazer |
-| H15 | Como estudante do SENAI, quero saber como funciona o estágio, para me preparar para o mercado de trabalho. | Média | A fazer |
+| H13 | Como estudante, quero ler dicas de estudo, para melhorar minha escrita e minha interpretação de texto. | Média | Feito |
+| H14 | Como estudante do SENAI, quero conhecer carreiras ligadas ao português, para pensar no meu futuro profissional. | Média | Feito |
+| H15 | Como estudante do SENAI, quero saber como funciona o estágio, para me preparar para o mercado de trabalho. | Média | Feito |
 | H16 | Como visitante, quero conhecer a equipe e o projeto, para saber quem desenvolveu o portal. | Baixa | Feito |
 | H17 | Como visitante, quero usar o site no celular, para estudar em qualquer lugar. | Alta | Feito |
 | H18 | Como equipe, queremos um teste automatizado com Cypress, para comprovar que o fluxo de cadastro de notícias funciona de verdade. | Alta | Feito |
 | H19 | Como equipe, queremos a documentação completa (requisitos, Scrum e testes), para entregar o projeto conforme o pedido. | Alta | Fazendo |
+| H20 | Como estudante, quero revisar só as questões que errei no simulado, para focar no que preciso estudar. | Baixa | Feito |
+| H21 | Como visitante, quero uma página de erro clara quando abro um endereço que não existe, para voltar ao site sem me perder. | Baixa | Feito |

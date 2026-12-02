@@ -18,7 +18,7 @@ Existe um conjunto de rota, controller e model para cada tabela: notícias, víd
 
 ## Banco de dados
 
-O banco é um **PostgreSQL** hospedado no **Supabase**, acessado pelo **Prisma 7**. O endereço do banco fica nas variáveis de ambiente (`.env`), que não vão para o GitHub. O arquivo `prisma/seed.js` preenche o banco com as 15 notícias, os 15 vídeos e as 25 questões, e sempre reinicia os ids a partir de 1.
+O banco é um **PostgreSQL** hospedado no **Supabase**, acessado pelo **Prisma 7**. O endereço do banco fica nas variáveis de ambiente (`.env`), que não vão para o GitHub. O arquivo `prisma/seed.js` preenche o banco com as 25 notícias, os 16 vídeos e as 25 questões, e sempre reinicia os ids a partir de 1.
 
 ## Login e proteção das rotas
 
@@ -35,7 +35,13 @@ O painel em `/admin` usa o **Ant Design** para a tabela, os formulários e as ja
 
 ## Estilo e identidade visual
 
-O estilo é feito com **CSS Modules**, um arquivo de estilo para cada componente. Os ícones vêm da biblioteca **lucide-react**, a mesma usada no Portal Integrador. O visual é limpo, com fundo branco, a fonte Manrope e o azul como cor principal, combinando com os demais portais. O topo de cada página é uma faixa azul com cantos arredondados, e o cabeçalho fica por cima dela em duas abas brancas ligadas à faixa por uma curva. Essa curva é um desenho SVG usado como fundo no CSS, sem biblioteca.
+O estilo é feito com **CSS Modules**. Cada página e cada componente tem o seu próprio arquivo de estilo, e as peças usadas por várias páginas (seções, títulos, cartões, botões e grades) ficam no `globals.css`. Os ícones vêm da biblioteca **lucide-react**, a mesma usada no Portal Integrador.
+
+O visual é limpo, com fundo branco, a fonte Manrope e o azul como cor principal, combinando com os demais portais. Cada página começa com um título grande e centralizado. Os cartões azuis e os botões principais usam uma textura de papel bem suave por baixo do azul, e os cartões cinza usam uma textura de parede clara. As bordas são pouco arredondadas, para o site parecer mais sóbrio.
+
+## Carregamento e erros
+
+Enquanto as notícias, os vídeos e as questões chegam do banco, o site mostra blocos cinza pulsando no formato do conteúdo (skeleton), no lugar de um texto de "carregando". Endereços que não existem, ou notícias que não estão no banco, mostram uma página 404 própria (`src/app/not-found.jsx`), com a logo no lugar do zero e botões para voltar ao início ou às notícias. Cada página também tem o seu título na aba do navegador.
 
 ## Imagens e LGPD
 
