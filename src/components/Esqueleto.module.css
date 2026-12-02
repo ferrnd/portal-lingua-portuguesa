@@ -12,7 +12,7 @@
 
 .pulso {
     display: block;
-    border-radius: 6px;
+    border-radius: 4px;
     background: #e9ebef;
     animation: pulsar 1.4s ease-in-out infinite;
 }

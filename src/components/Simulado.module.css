@@ -43,7 +43,7 @@
     justify-content: center;
     min-height: 420px;
     padding: 40px 24px;
-    border-radius: 8px;
+    border-radius: 5px;
     background:
         linear-gradient(rgba(11, 18, 32, 0.25), rgba(11, 18, 32, 0.55)),
         url('/fotos/simulado.webp') center / cover;
@@ -53,7 +53,7 @@
     width: 100%;
     max-width: 500px;
     padding: 32px;
-    border-radius: 7px;
+    border-radius: 4px;
     background-color: var(--branco);
     background-image: url('/textura.webp');
     background-size: 420px;
@@ -82,7 +82,7 @@
 .progresso {
     padding: 16px 20px;
     border: 1px solid var(--borda);
-    border-radius: 7px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
 }
@@ -137,7 +137,7 @@
 
 .resultado {
     padding: 40px 32px;
-    border-radius: 8px;
+    border-radius: 5px;
     background:
         linear-gradient(rgba(37, 99, 235, 0.74), rgba(37, 99, 235, 0.74)),
         url('/textura-azul.webp') center / 400px;
@@ -211,7 +211,7 @@
 .questaoErrada {
     padding: 32px;
     border: 1px solid var(--borda);
-    border-radius: 8px;
+    border-radius: 5px;
     background: var(--branco);
 }
 
@@ -280,7 +280,7 @@
     width: 100%;
     padding: 14px 16px;
     border: 1px solid var(--borda);
-    border-radius: 6px;
+    border-radius: 4px;
     background: var(--branco);
     color: #0b1220;
     font: inherit;
@@ -356,7 +356,7 @@
 .explicacao {
     margin-top: 18px;
     padding: 16px 18px;
-    border-radius: 6px;
+    border-radius: 4px;
     background:
         linear-gradient(rgba(240, 242, 245, 0.55), rgba(240, 242, 245, 0.55)),
         url('/textura.webp') center / 420px;
@@ -397,7 +397,7 @@
     align-self: center;
     padding: 14px 28px;
     border: none;
-    border-radius: 5px;
+    border-radius: 3px;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -447,7 +447,7 @@
     gap: 8px;
     padding: 13px 20px;
     border: 1px solid #c9ced6;
-    border-radius: 5px;
+    border-radius: 3px;
     background: var(--branco);
     color: #0b1220;
     font: inherit;
@@ -463,7 +463,7 @@
     .inicio {
         min-height: 0;
         padding: 16px;
-        border-radius: 6px;
+        border-radius: 4px;
     }
 
     .inicioCartao {
@@ -525,7 +525,7 @@
 .filtroRevisao {
     padding: 9px 16px;
     border: 1px solid #c9ced6;
-    border-radius: 5px;
+    border-radius: 3px;
     background: var(--branco);
     color: #0b1220;
     font: inherit;

@@ -19,7 +19,7 @@ async function NoticiasDaHome() {
     const videos = await VideoModel.buscarTodos();
     const video = videos[0];
     const [primeira, segunda, terceira] = noticias;
-    const maisNoticias = noticias.slice(3, 8);
+    const maisNoticias = noticias.slice(3, 9);
 
     return (
         <>

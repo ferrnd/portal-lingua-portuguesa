@@ -39,7 +39,7 @@
 .link,
 .ativo {
     padding: 8px 12px;
-    border-radius: 5px;
+    border-radius: 3px;
     font-size: 0.9rem;
     font-weight: 500;
 }
@@ -65,7 +65,7 @@
     justify-self: end;
     padding: 8px 18px;
     border: 1px solid #c9ced6;
-    border-radius: 5px;
+    border-radius: 3px;
     color: #0b1220;
     font-size: 0.9rem;
     font-weight: 600;
@@ -109,7 +109,7 @@
         flex-direction: column;
         padding: 10px;
         border: 1px solid var(--borda);
-        border-radius: 7px;
+        border-radius: 4px;
         background: var(--branco);
         box-shadow: 0 12px 32px rgba(11, 18, 32, 0.12);
     }
@@ -117,7 +117,7 @@
     .aberto .link,
     .aberto .ativo {
         padding: 11px 14px;
-        border-radius: 4px;
+        border-radius: 3px;
     }
 
     .aberto .painelCelular {
@@ -127,7 +127,7 @@
         gap: 8px;
         margin-top: 8px;
         padding: 11px;
-        border-radius: 5px;
+        border-radius: 3px;
         background: var(--azul-escuro);
         color: var(--branco);
         font-weight: 600;

@@ -178,7 +178,7 @@ export default function Estagio() {
                         </div>
                     </div>
 
-                    <aside className="lateral">
+                    <aside className="lateral lateralCheia">
                         <div className="cartaoAzul">
                             <span className="etiqueta"><ClipboardCheck size={16} /> Antes de se candidatar</span>
                             <h3>Confira estes pontos</h3>

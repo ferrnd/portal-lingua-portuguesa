@@ -115,7 +115,7 @@
 
 .faixaAzul {
     padding: 48px 40px;
-    border-radius: 8px;
+    border-radius: 5px;
 }
 
 .faixaAzul h2 {
@@ -154,7 +154,7 @@
 .crase {
     margin-top: 36px;
     padding: 24px;
-    border-radius: 6px;
+    border-radius: 4px;
     background: var(--branco);
     color: #0b1220;
 }
@@ -191,7 +191,7 @@
 
     .faixaAzul {
         padding: 32px 20px;
-        border-radius: 6px;
+        border-radius: 4px;
     }
 
     .faixaAzul h2 {
@@ -202,4 +202,8 @@
         grid-template-columns: 1fr;
         gap: 20px;
     }
+}
+
+.fotoBaixa {
+    min-height: 126px;
 }

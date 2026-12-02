@@ -207,7 +207,7 @@ export default function Carreiras() {
                     </div>
                 </div>
 
-                <aside className="lateral">
+                <aside className="lateral lateralCheia">
                     <div className="cartaoClaro">
                         <span className="etiqueta">Por que isso importa</span>
                         <h3>Um técnico que escreve bem se destaca</h3>

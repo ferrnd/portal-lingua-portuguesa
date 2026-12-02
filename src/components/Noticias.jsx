@@ -92,7 +92,7 @@ async function ListaNoticias() {
                         </div>
                     </div>
 
-                    <aside className="lateral">
+                    <aside className="lateral lateralCheia">
                         <div className="cartaoAzul">
                             <span className="etiqueta">
                                 <ClipboardCheck size={16} /> Simulado

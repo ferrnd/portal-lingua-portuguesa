@@ -294,7 +294,7 @@ export default function Dicas() {
                         </div>
 
                         <div
-                            className="cartaoFoto"
+                            className={`cartaoFoto ${styles.fotoBaixa}`}
                             style={{ backgroundImage: 'linear-gradient(rgba(11, 18, 32, 0.1), rgba(11, 18, 32, 0.88)), url(/fotos/caderno.webp)' }}
                         >
                             <h3>Hora de praticar</h3>
@@ -307,7 +307,7 @@ export default function Dicas() {
                 </div>
             </section>
 
-            <section id="consulta" id="leitura" className="secao dividido">
+            <section id="leitura" className="secao dividido">
                 <img src="/fotos/leitura.webp" alt="Mesa de estudos com livros e marca-textos" />
 
                 <div>
@@ -338,7 +338,7 @@ export default function Dicas() {
                 </div>
             </section>
 
-            <section className="secao">
+            <section id="consulta" className="secao">
                 <div className="secaoTopo">
                     <h2>Onde tirar dúvidas</h2>
                 </div>

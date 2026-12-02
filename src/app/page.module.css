@@ -26,7 +26,7 @@
     align-items: center;
     gap: 10px;
     padding: 14px 28px;
-    border-radius: 5px;
+    border-radius: 3px;
 
     background:
         linear-gradient(rgba(37, 99, 235, 0.72), rgba(37, 99, 235, 0.72)),
@@ -51,7 +51,7 @@
     min-height: 360px;
     margin-top: 32px;
     padding: 40px 24px;
-    border-radius: 8px;
+    border-radius: 5px;
     background:
         linear-gradient(rgba(11, 18, 32, 0.35), rgba(11, 18, 32, 0.55)),
         url('/hero.webp') center / cover;
@@ -112,7 +112,7 @@
     gap: 6px;
     padding: 9px 18px;
     border: 1px solid #c9ced6;
-    border-radius: 5px;
+    border-radius: 3px;
     color: #0b1220;
     font-size: 0.9rem;
     font-weight: 600;
@@ -141,7 +141,7 @@
     min-height: 340px;
     padding: 26px;
     overflow: hidden;
-    border-radius: 7px;
+    border-radius: 4px;
 }
 
 .destaqueFoto h3,
@@ -167,7 +167,7 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     margin-bottom: 16px;
-    border-radius: 5px;
+    border-radius: 3px;
     object-fit: cover;
 }
 
@@ -236,8 +236,8 @@
 
 .portal {
     display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 48px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .subtitulo {
@@ -260,7 +260,7 @@
 .itemLista img {
     width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 5px;
+    border-radius: 3px;
     object-fit: cover;
 }
 
@@ -295,15 +295,24 @@
     text-underline-offset: 3px;
 }
 
+.portal > :first-child {
+    grid-column: span 2;
+    padding-right: 28px;
+}
+
 .lateral {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
+.lateral > :last-child {
+    flex-grow: 1;
+}
+
 .cartaoSimulado {
     padding: 26px;
-    border-radius: 7px;
+    border-radius: 4px;
 
     background:
         linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.9)),
@@ -338,7 +347,7 @@
     align-items: center;
     gap: 8px;
     padding: 11px 20px;
-    border-radius: 5px;
+    border-radius: 3px;
     background: var(--branco);
     color: #0b1220;
     font-size: 0.92rem;
@@ -351,7 +360,7 @@
 
 .cartaoDica {
     padding: 26px;
-    border-radius: 7px;
+    border-radius: 4px;
 
     background:
         linear-gradient(rgba(240, 242, 245, 0.55), rgba(240, 242, 245, 0.55)),
@@ -388,7 +397,7 @@
     flex-direction: column;
     padding: 20px;
     border: 1px solid var(--borda);
-    border-radius: 7px;
+    border-radius: 4px;
     background: var(--branco);
     color: #0b1220;
 }
@@ -398,7 +407,7 @@
     aspect-ratio: 16 / 9;
     margin-bottom: 16px;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: 3px;
 }
 
 .videoCapa iframe {
@@ -440,7 +449,7 @@
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 4px;
     background: #eef1f4;
 }
 
@@ -488,6 +497,11 @@
         grid-template-columns: 1fr;
     }
 
+    .portal > :first-child {
+        grid-column: auto;
+        padding-right: 0;
+    }
+
     .explore {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -516,7 +530,7 @@
         min-height: 0;
         margin-top: 28px;
         padding: 24px 16px;
-        border-radius: 6px;
+        border-radius: 4px;
     }
 
     .secao {
