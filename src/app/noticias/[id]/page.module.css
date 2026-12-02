@@ -1,8 +1,3 @@
-.carregando {
-    padding: 48px 0;
-    color: var(--cinza);
-}
-
 .cabecalho {
     max-width: 860px;
     margin: 0 auto;
@@ -163,4 +158,9 @@
     margin-top: auto;
     padding-top: 20px;
     font-weight: 700;
+}
+
+.destaque:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }

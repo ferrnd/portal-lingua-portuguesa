@@ -531,3 +531,19 @@ html::-webkit-scrollbar {
         font-size: 1.5rem;
     }
 }
+
+@media (max-width: 1000px) {
+    .grade3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dividido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .grade3 {
+        grid-template-columns: 1fr;
+    }
+}
