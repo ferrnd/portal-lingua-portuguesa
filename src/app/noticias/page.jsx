@@ -1,5 +1,9 @@
 import Noticias from '@/components/Noticias';
 
+export const metadata = {
+    title: 'Notícias',
+};
+
 export default function PaginaNoticias() {
     return (
         <main className="container">

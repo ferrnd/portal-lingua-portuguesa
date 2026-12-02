@@ -1,0 +1,92 @@
+.pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 72px;
+    padding-bottom: 96px;
+    text-align: center;
+}
+
+.numero {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #0b1220;
+    font-size: 11rem;
+    font-weight: 300;
+    letter-spacing: -0.06em;
+    line-height: 1;
+}
+
+.numero img {
+    width: 9rem;
+    height: 9rem;
+}
+
+.pagina h1 {
+    margin-top: 28px;
+    color: #0b1220;
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.texto {
+    max-width: 460px;
+    margin-top: 12px;
+    color: var(--cinza);
+    font-size: 1.05rem;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.botaoPrincipal,
+.botaoContorno {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.botaoPrincipal {
+    background:
+        linear-gradient(rgba(37, 99, 235, 0.72), rgba(37, 99, 235, 0.72)),
+        url('/textura-azul.webp') center / 400px;
+    color: var(--branco);
+}
+
+.botaoContorno {
+    border: 1px solid #c9ced6;
+    color: #0b1220;
+}
+
+.botaoContorno:hover {
+    border-color: var(--azul-escuro);
+}
+
+@media (max-width: 600px) {
+    .pagina {
+        padding-top: 48px;
+    }
+
+    .numero {
+        font-size: 6.5rem;
+    }
+
+    .numero img {
+        width: 5.2rem;
+        height: 5.2rem;
+    }
+
+    .pagina h1 {
+        font-size: 1.7rem;
+    }
+}

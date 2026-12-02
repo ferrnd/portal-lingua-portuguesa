@@ -1,6 +1,10 @@
 import { ArrowRight, ClipboardCheck, Lightbulb, Newspaper, SquarePlay, Target, Users } from 'lucide-react';
 import styles from './page.module.css';
 
+export const metadata = {
+    title: 'Sobre nós',
+};
+
 export default function Sobre() {
     return (
         <main className="container">

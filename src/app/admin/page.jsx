@@ -4,6 +4,7 @@ import { UserButton } from '@clerk/nextjs';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import Painel from '@/components/admin/Painel';
 import styles from './page.module.css';
+import Esqueleto from '@/components/Esqueleto';
 
 async function AreaDoPainel() {
     await connection();
@@ -27,7 +28,7 @@ export default function AdminPage() {
                 </div>
             </div>
 
-            <Suspense fallback={<p>Carregando o painel...</p>}>
+            <Suspense fallback={<Esqueleto formato="bloco" />}>
                 <AreaDoPainel />
             </Suspense>
         </main>

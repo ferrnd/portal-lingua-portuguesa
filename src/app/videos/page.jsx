@@ -3,6 +3,11 @@ import { connection } from 'next/server';
 import { PlayCircle } from 'lucide-react';
 import VideoModel from '@/models/VideoModel.js';
 import styles from './page.module.css';
+import Esqueleto from '@/components/Esqueleto';
+
+export const metadata = {
+    title: 'Videoaulas',
+};
 
 async function ListaVideos() {
     await connection();
@@ -66,7 +71,7 @@ export default function Videos() {
                 <p>Videoaulas de gramática, interpretação de texto e redação, escolhidas pela equipe.</p>
             </section>
 
-            <Suspense fallback={<p className="introducao">Carregando os vídeos...</p>}>
+            <Suspense fallback={<Esqueleto />}>
                 <ListaVideos />
             </Suspense>
         </main>

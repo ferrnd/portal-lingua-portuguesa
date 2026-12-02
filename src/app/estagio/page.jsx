@@ -1,6 +1,10 @@
 import { Briefcase, ClipboardCheck, ExternalLink, Search } from 'lucide-react';
 import styles from './page.module.css';
 
+export const metadata = {
+    title: 'Estágio',
+};
+
 export default function Estagio() {
     return (
         <main className="container">

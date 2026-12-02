@@ -55,7 +55,7 @@ Nenhum registro foi alterado ou apagado nesses testes.
 | `/` | Abre com as últimas notícias do banco | ✅ 200 |
 | `/noticias` | Lista as 25 notícias (manchete, destaques e lista) | ✅ 200 |
 | `/noticias/1` | Abre o detalhe da notícia | ✅ 200 |
-| `/noticias/99999` | Mostra a página de "não encontrada" | ✅ Mostra a página 404 do Next.js |
+| `/noticias/99999` | Mostra a página de "não encontrada" | ✅ Mostra a página 404 própria do portal |
 | `/videos` | Lista os vídeos do banco | ✅ 200 |
 | `/sobre` | Abre | ✅ 200 |
 | `/simulado`, `/dicas`, `/carreiras`, `/estagio` | Abrem com o conteúdo | ✅ 200 |

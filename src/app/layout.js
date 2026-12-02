@@ -12,7 +12,10 @@ const manrope = Manrope({
 });
 
 export const metadata = {
-  title: "Vocábulo · Portal de Língua Portuguesa",
+  title: {
+    default: "Vocábulo · Portal de Língua Portuguesa",
+    template: "%s · Vocábulo",
+  },
   description: "Notícias, dicas de estudo, carreiras e simulado de Língua Portuguesa.",
 };
 

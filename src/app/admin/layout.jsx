@@ -1,5 +1,5 @@
 export const metadata = {
-    title: 'Painel · Portal de Língua Portuguesa',
+    title: 'Painel',
 };
 
 export default function AdminLayout({ children }) {

@@ -6,6 +6,7 @@ import NoticiaModel from '@/models/NoticiaModel.js';
 import QuestaoModel from '@/models/QuestaoModel.js';
 import VideoModel from '@/models/VideoModel.js';
 import styles from './page.module.css';
+import Esqueleto from '@/components/Esqueleto';
 
 function dataCurta(data) {
     return data.toLocaleDateString('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' });
@@ -95,14 +96,14 @@ async function NoticiasDaHome() {
 
                     <div className={styles.cartaoDica}>
                         <p className={styles.dicaTopo}>
-                            <Lightbulb size={16} /> Dica rápida
+                            <Lightbulb size={16} /> Palavra do dia
                         </p>
-                        <h3>Mas ou mais?</h3>
+                        <h3>Açúcar</h3>
                         <p>
-                            Se der para trocar por &quot;porém&quot;, use <strong>mas</strong>. Se der ideia de quantidade, use{' '}
-                            <strong>mais</strong>.
+                            Veio do árabe <strong>as-sukkar</strong>. Muitas palavras começadas em &quot;a&quot;, como algodão,
+                            azeite e almofada, também chegaram ao português pelo árabe.
                         </p>
-                        <a href="/dicas">Ver todas as dicas</a>
+                        <a href="/videos">Ver a videoaula sobre o árabe</a>
                     </div>
 
                     <div className={styles.cartaoVideo}>
@@ -161,7 +162,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <Suspense fallback={<p className="container">Carregando notícias...</p>}>
+            <Suspense fallback={<div className="container"><Esqueleto /></div>}>
                 <NoticiasDaHome />
             </Suspense>
 

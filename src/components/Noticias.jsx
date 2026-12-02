@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { ArrowRight, ClipboardCheck, Lightbulb } from 'lucide-react';
 import NoticiaModel from '@/models/NoticiaModel.js';
 import styles from '@/app/noticias/page.module.css';
+import Esqueleto from '@/components/Esqueleto';
 
 function dataLonga(data) {
     return data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' });
@@ -140,7 +141,7 @@ async function ListaNoticias() {
 
 export default function Noticias() {
     return (
-        <Suspense fallback={<p>Carregando as notícias...</p>}>
+        <Suspense fallback={<Esqueleto />}>
             <ListaNoticias />
         </Suspense>
     );

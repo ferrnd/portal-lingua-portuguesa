@@ -2,6 +2,11 @@ import { Suspense } from 'react';
 import { connection } from 'next/server';
 import Simulado from '@/components/Simulado';
 import QuestaoModel from '@/models/QuestaoModel.js';
+import Esqueleto from '@/components/Esqueleto';
+
+export const metadata = {
+    title: 'Simulado',
+};
 
 async function QuestoesDoSimulado() {
     await connection();
@@ -26,7 +31,7 @@ export default function PaginaSimulado() {
                 <p>Questões do Enem, Fuvest, Unesp, UERJ, PUC-SP e UEA, com a correção e a explicação de cada resposta.</p>
             </section>
 
-            <Suspense fallback={<p className="introducao">Carregando as questões...</p>}>
+            <Suspense fallback={<Esqueleto formato="bloco" />}>
                 <QuestoesDoSimulado />
             </Suspense>
         </main>

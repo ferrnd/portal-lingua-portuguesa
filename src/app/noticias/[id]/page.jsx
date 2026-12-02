@@ -3,6 +3,11 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock, ClipboardCheck, ExternalLink } from 'lucide-react';
 import NoticiaModel from '@/models/NoticiaModel.js';
 import styles from './page.module.css';
+import Esqueleto from '@/components/Esqueleto';
+
+export const metadata = {
+    title: 'Notícia',
+};
 
 function dataLonga(data) {
     return data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' });
@@ -110,7 +115,7 @@ async function Detalhe({ params }) {
 export default function PaginaNoticia({ params }) {
     return (
         <main className="container">
-            <Suspense fallback={<p className={styles.carregando}>Carregando a notícia...</p>}>
+            <Suspense fallback={<Esqueleto formato="bloco" />}>
                 <Detalhe params={params} />
             </Suspense>
         </main>

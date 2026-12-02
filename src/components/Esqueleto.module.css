@@ -1,0 +1,75 @@
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.bloco {
+    max-width: 860px;
+    margin: 40px auto 0;
+}
+
+.pulso {
+    display: block;
+    border-radius: 6px;
+    background: #e9ebef;
+    animation: pulsar 1.4s ease-in-out infinite;
+}
+
+.imagem {
+    aspect-ratio: 16 / 10;
+}
+
+.imagemGrande {
+    height: 360px;
+    margin-top: 28px;
+}
+
+.titulo {
+    width: 80%;
+    height: 40px;
+    margin: 0 auto;
+}
+
+.linha {
+    height: 16px;
+    margin-top: 14px;
+}
+
+.linhaCurta {
+    width: 60%;
+    height: 16px;
+    margin-top: 10px;
+}
+
+.bloco .linha,
+.bloco .linhaCurta {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@keyframes pulsar {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@media (max-width: 1000px) {
+    .cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .cartoes > div + div {
+        display: none;
+    }
+
+    .imagemGrande {
+        height: 220px;
+    }
+}
