@@ -124,13 +124,53 @@ Evidências:
 | Refazer | Limpa as respostas e volta para a primeira questão | ✅ |
 | Celular (375×812) | Alternativas em uma coluna e bolinhas quebrando em linhas | ✅ |
 
-## 7. Pendentes
+## 7. Testes da API no Postman
 
-| Teste | Por que está pendente |
-| ----- | --------------------- |
-| Editar pelo painel, com login | O Cypress cobre cadastrar e excluir. Editar pode ser testado à mão com a conta logada, guardando os prints em `evidencias/`. |
-| Validação com login (ex.: enviar notícia sem título deve dar 400) | Sem login, a API responde 401 antes de validar os campos. Testar junto com o item acima. |
+A coleção está em [`postman/vocabulo.postman_collection.json`](postman/vocabulo.postman_collection.json), com o ambiente em [`postman/vocabulo-local.postman_environment.json`](postman/vocabulo-local.postman_environment.json). Cada requisição tem um teste automático que confere o status e a resposta. Os testes rodaram em `http://localhost:3000`, com o site ligado no **banco de teste** (`node --env-file=.env.test node_modules/next/dist/bin/next start -p 3000`), para não mexer nas notícias de verdade.
+
+Nos prints aparecem o método, a URL, o body enviado (raw, em JSON) e a resposta da API.
+
+**Sem login:** a leitura é pública, e criar, editar e excluir são bloqueados no back-end.
+
+| Nº | Requisição | O que confere | Resultado | Print |
+| -- | ---------- | ------------- | --------- | ----- |
+| 01 | `GET /api/noticias` | Lista as notícias do banco | ✅ 200 | [ver](evidencias/postman/01-noticias-get-lista.webp) |
+| 02 | `GET /api/noticias/1` | A notícia 1 | ✅ 200 | [ver](evidencias/postman/02-noticias-get-id.webp) |
+| 03 | `GET /api/noticias/abc` | Id inválido | ✅ 400 | [ver](evidencias/postman/03-noticias-get-id-invalido-400.webp) |
+| 04 | `GET /api/noticias/99999` | Registro inexistente | ✅ 404 | [ver](evidencias/postman/04-noticias-get-inexistente-404.webp) |
+| 05 | `POST /api/noticias` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/05-noticias-post-sem-login-401.webp) |
+| 06 | `PUT /api/noticias/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/06-noticias-put-sem-login-401.webp) |
+| 07 | `DELETE /api/noticias/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/07-noticias-delete-sem-login-401.webp) |
+| 08 | `GET /api/videos` | Lista os vídeos do banco | ✅ 200 | [ver](evidencias/postman/08-videos-get-lista.webp) |
+| 09 | `GET /api/videos?titulo=crase` | Só os vídeos com "crase" no título | ✅ 200 | [ver](evidencias/postman/09-videos-get-filtro-titulo.webp) |
+| 10 | `GET /api/videos/1` | O vídeo 1 | ✅ 200 | [ver](evidencias/postman/10-videos-get-id.webp) |
+| 11 | `POST /api/videos` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/11-videos-post-sem-login-401.webp) |
+| 12 | `PUT /api/videos/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/12-videos-put-sem-login-401.webp) |
+| 13 | `DELETE /api/videos/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/13-videos-delete-sem-login-401.webp) |
+| 14 | `GET /api/questoes` | Lista as questões do banco | ✅ 200 | [ver](evidencias/postman/14-questoes-get-lista.webp) |
+| 15 | `GET /api/questoes/1` | A questão 1 | ✅ 200 | [ver](evidencias/postman/15-questoes-get-id.webp) |
+| 16 | `POST /api/questoes` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/16-questoes-post-sem-login-401.webp) |
+| 17 | `PUT /api/questoes/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/17-questoes-put-sem-login-401.webp) |
+| 18 | `DELETE /api/questoes/1` | Sem login: bloqueado | ✅ 401 | [ver](evidencias/postman/18-questoes-delete-sem-login-401.webp) |
+
+**CRUD com login (notícias):** o Postman pede ao Clerk um token de sessão da conta de teste antes de cada requisição de escrita. A chave secreta do Clerk fica só no Postman de quem roda o teste e nunca vai para o GitHub. A notícia criada é excluída no final, e o banco de teste continua como estava.
+
+| Nº | Requisição | O que confere | Resultado | Print |
+| -- | ---------- | ------------- | --------- | ----- |
+| 19 | `POST /api/noticias (com login)` | Cria a notícia de teste | ✅ 201 | [ver](evidencias/postman/19-crud-post-criar-201.webp) |
+| 20 | `PUT /api/noticias/{id} (com login)` | Atualiza o título | ✅ 200 | [ver](evidencias/postman/20-crud-put-editar-200.webp) |
+| 21 | `GET /api/noticias/{id}` | Mostra a notícia já editada | ✅ 200 | [ver](evidencias/postman/21-crud-get-editada-200.webp) |
+| 22 | `POST /api/noticias sem título (com login)` | Validação: título obrigatório | ✅ 400 | [ver](evidencias/postman/22-crud-post-sem-titulo-400.webp) |
+| 23 | `DELETE /api/noticias/{id} (com login)` | Exclui a notícia de teste | ✅ 200 | [ver](evidencias/postman/23-crud-delete-excluir-200.webp) |
+| 24 | `GET /api/noticias/{id}` | Confirma que foi excluída | ✅ 404 | [ver](evidencias/postman/24-crud-get-excluida-404.webp) |
 
 ## Conclusão
 
-Os 29 testes pelo terminal e os 2 testes do Cypress passaram. A API devolve os dados do banco real, responde com mensagens claras para id inválido e registro inexistente e bloqueia criar, editar e excluir sem login. O Cypress comprovou o fluxo completo: login no Clerk, cadastro pelo painel, gravação no PostgreSQL, listagem pública e detalhe da notícia. O simulado foi testado à mão no navegador. Falta a validação com login, listada acima.
+Todos os testes passaram:
+
+- os 29 testes da API e das páginas pelo terminal;
+- os 2 testes do Cypress, com o fluxo completo de login, cadastro pelo painel, gravação no PostgreSQL, listagem pública e detalhe da notícia;
+- as 24 requisições no Postman, que mostram a leitura pública, o bloqueio de criar, editar e excluir sem login, e o CRUD completo com login, incluindo a validação de campo obrigatório;
+- o simulado, testado à mão no navegador.
+
+A API devolve os dados do banco real, responde com mensagens claras para id inválido, registro inexistente e campo vazio, e só permite alterar o conteúdo com login, verificado no back-end.
