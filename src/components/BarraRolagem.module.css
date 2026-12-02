@@ -1,0 +1,34 @@
+.trilho {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 10px;
+    pointer-events: none;
+}
+
+.posicao {
+    display: flex;
+    justify-content: center;
+}
+
+.barra {
+    width: 6px;
+    height: 100%;
+    background: #000;
+    pointer-events: auto;
+    cursor: grab;
+    transition: transform 0.4s ease;
+}
+
+.barra:hover,
+.barra:active {
+    transform: scale(1.35, 1.1);
+}
+
+@media (hover: none) {
+    .trilho {
+        display: none;
+    }
+}

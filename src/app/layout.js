@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Manrope } from "next/font/google";
 import Cabecalho from "@/components/Cabecalho";
 import Rodape from "@/components/Rodape";
+import BarraRolagem from "@/components/BarraRolagem";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
           </Suspense>
           {children}
           <Rodape />
+          <BarraRolagem />
         </ClerkProvider>
       </body>
     </html>
