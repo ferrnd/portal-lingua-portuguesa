@@ -4,17 +4,24 @@ Portal de Língua Portuguesa do **Grupo 4** no Projeto Integrador Final do curso
 
 Front-end e back-end ficam no mesmo projeto Next.js: as páginas ficam em `src/app` e a API em `src/app/api`.
 
+![Página inicial do Vocábulo no computador](docs/capturas/desktop.webp)
+
+### Versão para celular
+
+<img src="docs/capturas/mobile.webp" alt="Página inicial do Vocábulo no celular" width="300" />
+
 ## Funcionalidades
 
-- Página inicial com a notícia mais recente em destaque, as últimas notícias, o convite para o simulado, um vídeo e dicas rápidas.
-- Lista de notícias e página de detalhe de cada uma, com o link para a reportagem original.
-- Página de vídeos, com as aulas incorporadas do YouTube.
-- Simulado com 25 questões de vestibular: responder, finalizar e ver a nota, com a resposta certa e a explicação de cada questão.
-- Cartão interativo "Uma vírgula muda tudo" na página inicial.
-- Painel administrativo com login (Clerk) para cadastrar, editar e excluir notícias, vídeos e questões, com avisos de sucesso e erro.
-- Layout responsivo para computador, tablet e celular.
-
-**Em desenvolvimento:** Dicas, Carreiras e Estágio.
+- **Página inicial:** cartão interativo "Uma vírgula muda tudo", destaques das páginas, a notícia mais recente, as últimas notícias, o convite para o simulado, a palavra do dia e uma videoaula.
+- **Notícias:** 25 notícias carregadas do banco, montadas como uma revista (manchete, destaques e lista), e uma página para cada notícia com imagem, data, tempo de leitura, texto completo, créditos e o link para a reportagem original.
+- **Videoaulas:** 16 vídeos do YouTube incorporados no site, com um vídeo em destaque.
+- **Simulado:** 25 questões de vestibular, uma por vez, com navegação pelos números das questões. No final, mostra a nota, o placar, a resposta certa e a explicação de cada questão, e permite revisar só as que errou.
+- **Dicas:** dúvidas comuns organizadas como um dicionário (mas ou mais, há ou a…), os quatro porquês, a redação do Enem e dicas de leitura.
+- **Carreiras e Estágio:** profissões ligadas ao português, o português nos cursos do SENAI Valinhos, a Lei do Estágio e onde buscar vagas.
+- **Sobre nós:** o projeto, o objetivo e o link para o Portal Integrador, sem dados pessoais da equipe.
+- **Painel administrativo:** login com o Clerk para cadastrar, consultar, editar e excluir notícias, vídeos e questões, com avisos de sucesso e erro.
+- **Detalhes de uso:** blocos de carregamento (skeleton) enquanto os dados chegam, página 404 própria e título da aba em cada página.
+- **Responsivo:** funciona em computador, tablet e celular.
 
 ## Tecnologias
 
@@ -38,17 +45,17 @@ Front-end e back-end ficam no mesmo projeto Next.js: as páginas ficam em `src/a
 prisma/
 ├── schema.prisma          # Tabelas do banco
 ├── migrations/            # Histórico de alterações do banco
-└── seed.js                # 15 notícias, 15 vídeos e 25 questões
+└── seed.js                # 25 notícias, 16 vídeos e 25 questões
 src/
-├── app/                   # Páginas (/, /noticias, /videos, /admin...)
+├── app/                   # Páginas (/, /noticias, /simulado, /dicas, /admin...) e a página 404
 │   └── api/               # Rotas da API (notícias, vídeos e questões)
 ├── controllers/           # Validações e respostas
 ├── models/                # Acesso ao banco com o Prisma
-├── components/            # Componentes do site (cabeçalho, rodapé, cards...)
+├── components/            # Componentes do site (cabeçalho, rodapé, notícias, simulado, skeleton...)
 ├── lib/services/          # Conexão com o banco e verificação de login
 └── proxy.js               # Protege o /admin com o Clerk
-conteudo/                  # Textos das páginas (Carreiras, Dicas, Estágio, Sobre nós)
-docs/                      # Requisitos, backlog, decisões técnicas, Scrum e testes
+conteudo/                  # Textos de base das páginas, escritos pela equipe (Carreiras, Dicas, Estágio, Sobre nós)
+docs/                      # Requisitos, backlog, decisões técnicas, Scrum, testes e capturas de tela
 ```
 
 O back-end segue as camadas **Rota → Controller → Model**. Criar, editar e excluir exigem login, e essa verificação é feita no back-end: sem login, a API responde 401.
