@@ -50,3 +50,6 @@ prisma/migrations/
 
 # Gerado sozinho pelo next dev
 AGENTS.md
+
+# Apresentação fica fora do repositório
+/docs/apresentacao/
