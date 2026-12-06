@@ -24,6 +24,6 @@ Status: **Feito**, **Fazendo** ou **A fazer** (igual ao quadro do Trello).
 | H16 | Como visitante, quero conhecer a equipe e o projeto, para saber quem desenvolveu o portal. | Baixa | Feito |
 | H17 | Como visitante, quero usar o site no celular, para estudar em qualquer lugar. | Alta | Feito |
 | H18 | Como equipe, queremos um teste automatizado com Cypress, para comprovar que o fluxo de cadastro de notícias funciona de verdade. | Alta | Feito |
-| H19 | Como equipe, queremos a documentação completa (requisitos, Scrum e testes), para entregar o projeto conforme o pedido. | Alta | Fazendo |
+| H19 | Como equipe, queremos a documentação completa (requisitos, Scrum e testes), para entregar o projeto conforme o pedido. | Alta | Feito |
 | H20 | Como estudante, quero revisar só as questões que errei no simulado, para focar no que preciso estudar. | Baixa | Feito |
 | H21 | Como visitante, quero uma página de erro clara quando abro um endereço que não existe, para voltar ao site sem me perder. | Baixa | Feito |

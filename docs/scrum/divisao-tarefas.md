@@ -46,5 +46,4 @@ O quadro completo, com todos os cartões e o histórico, está no [Trello da equ
 
 | Tarefa | Responsável |
 | ------ | ----------- |
-| Atas das reuniões | Equipe |
 | Ensaio da apresentação | Equipe |

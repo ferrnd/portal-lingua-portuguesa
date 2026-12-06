@@ -32,7 +32,7 @@ Front-end e back-end ficam no mesmo projeto Next.js: as páginas ficam em `src/a
 | PostgreSQL (Supabase) | Banco de dados |
 | Prisma 7 | Acesso ao banco |
 | Clerk | Login do painel administrativo |
-| Ant Design | Tabela e formulários do painel |
+| Ant Design | Tabela e formulários do painel; no site, menu do celular, carregamento e simulado |
 | React Toastify | Avisos de sucesso e erro |
 | lucide-react | Ícones |
 | CSS Modules | Estilo por componente |

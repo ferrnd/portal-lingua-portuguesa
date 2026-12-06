@@ -124,6 +124,8 @@ Evidências:
 | Refazer | Limpa as respostas e volta para a primeira questão | ✅ |
 | Celular (375×812) | Alternativas em uma coluna e bolinhas quebrando em linhas | ✅ |
 
+> Em 06/12, depois destes testes, o menu do celular passou a abrir numa gaveta lateral e as bolinhas do simulado viraram a paginação do Ant Design, com barra de progresso. A lógica do simulado não mudou; os resultados acima são do teste de 29/11.
+
 ## 7. Testes da API no Postman
 
 A coleção está em [`postman/vocabulo.postman_collection.json`](postman/vocabulo.postman_collection.json), com o ambiente em [`postman/vocabulo-local.postman_environment.json`](postman/vocabulo-local.postman_environment.json). Cada requisição tem um teste automático que confere o status e a resposta. Os testes rodaram em `http://localhost:3000`, com o site ligado no **banco de teste** (`node --env-file=.env.test node_modules/next/dist/bin/next start -p 3000`), para não mexer nas notícias de verdade.

@@ -33,6 +33,8 @@ As senhas e as sessões ficam por conta do Clerk, que já usa hash para as senha
 
 O painel em `/admin` usa o **Ant Design** para a tabela, os formulários e as janelas de confirmação, e o **React Toastify** para os avisos de sucesso e erro. Uma mesma tela de cadastro (`Crud.jsx`) serve para notícias, vídeos e questões, mudando só a configuração de cada uma.
 
+No site, o Ant Design também aparece no menu do celular (uma gaveta lateral), nos blocos de carregamento e no simulado (barra de progresso, paginação das questões, alerta, nota em anel e tags de acerto). O tema dele usa o mesmo azul e a mesma fonte do site (`src/components/Antd.jsx`).
+
 ## Estilo e identidade visual
 
 O estilo é feito com **CSS Modules**. Cada página e cada componente tem o seu próprio arquivo de estilo, e as peças usadas por várias páginas (seções, títulos, cartões, botões e grades) ficam no `globals.css`. Os ícones vêm da biblioteca **lucide-react**, a mesma usada no Portal Integrador.
@@ -41,7 +43,7 @@ O visual é limpo, com fundo branco, a fonte Manrope e o azul como cor principal
 
 ## Carregamento e erros
 
-Enquanto as notícias, os vídeos e as questões chegam do banco, o site mostra blocos cinza pulsando no formato do conteúdo (skeleton), no lugar de um texto de "carregando". Endereços que não existem, ou notícias que não estão no banco, mostram uma página 404 própria (`src/app/not-found.jsx`), com a logo no lugar do zero e botões para voltar ao início ou às notícias. Cada página também tem o seu título na aba do navegador.
+Enquanto as notícias, os vídeos e as questões chegam do banco, o site mostra blocos cinza pulsando no formato do conteúdo (o Skeleton do Ant Design), no lugar de um texto de "carregando". Endereços que não existem, ou notícias que não estão no banco, mostram uma página 404 própria (`src/app/not-found.jsx`), com a logo no lugar do zero e botões para voltar ao início ou às notícias. Cada página também tem o seu título na aba do navegador.
 
 ## Imagens e LGPD
 
