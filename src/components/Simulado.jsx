@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { Alert, Pagination, Progress, Segmented, Tag } from 'antd';
 import { ArrowLeft, ArrowRight, CircleCheck, CircleX, Lightbulb, RotateCcw } from 'lucide-react';
+import Antd from './Antd';
 import styles from './Simulado.module.css';
 
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 
-export default function Simulado({ questoes }) {
+function Conteudo({ questoes }) {
     const [comecou, setComecou] = useState(false);
     const [respostas, setRespostas] = useState({});
     const [atual, setAtual] = useState(0);
@@ -86,9 +88,18 @@ export default function Simulado({ questoes }) {
             {finalizado ? (
                 <section className={styles.resultado}>
                     <p className={styles.rotulo}>Seu resultado</p>
-                    <p className={styles.nota}>
-                        {acertos}<span>/{questoes.length}</span>
-                    </p>
+                    <Progress
+                        type="circle"
+                        percent={porcentagem}
+                        size={170}
+                        strokeColor="#ffffff"
+                        railColor="rgba(255, 255, 255, 0.25)"
+                        format={() => (
+                            <span className={styles.notaCirculo}>
+                                {acertos}<span>/{questoes.length}</span>
+                            </span>
+                        )}
+                    />
                     <p className={styles.mensagem}>
                         {porcentagem >= 70
                             ? 'Mandou muito bem! Você está preparado para as provas.'
@@ -126,24 +137,16 @@ export default function Simulado({ questoes }) {
                     <p>
                         Questão <strong>{atual + 1}</strong> de {questoes.length} · {respondidas} respondidas
                     </p>
-                    <div className={styles.bolinhas}>
-                        {questoes.map((questao, i) => (
-                            <button
-                                key={questao.id}
-                                onClick={() => irPara(i)}
-                                className={
-                                    i === atual
-                                        ? styles.bolinhaAtual
-                                        : respostas[questao.id]
-                                          ? styles.bolinhaRespondida
-                                          : styles.bolinha
-                                }
-                                aria-label={`Ir para a questão ${i + 1}`}
-                            >
-                                {i + 1}
-                            </button>
-                        ))}
-                    </div>
+                    <Progress percent={Math.round((respondidas / questoes.length) * 100)} showInfo={false} />
+                    <Pagination
+                        align="center"
+                        current={atual + 1}
+                        total={questoes.length}
+                        pageSize={1}
+                        simple
+                        showSizeChanger={false}
+                        onChange={(pagina) => irPara(pagina - 1)}
+                    />
                 </nav>
             )}
 
@@ -151,9 +154,14 @@ export default function Simulado({ questoes }) {
                 <div className={styles.topoRevisao}>
                     <h2 className={styles.tituloRevisao}>Revise suas respostas</h2>
                     {erradas.length > 0 ? (
-                        <button className={styles.filtroRevisao} onClick={() => setSoErradas(!soErradas)}>
-                            {soErradas ? 'Mostrar todas' : `Revisar só as que errei (${erradas.length})`}
-                        </button>
+                        <Segmented
+                            value={soErradas ? 'erradas' : 'todas'}
+                            onChange={(valor) => setSoErradas(valor === 'erradas')}
+                            options={[
+                                { label: 'Todas', value: 'todas' },
+                                { label: `Só as que errei (${erradas.length})`, value: 'erradas' },
+                            ]}
+                        />
                     ) : null}
                 </div>
             ) : null}
@@ -172,13 +180,13 @@ export default function Simulado({ questoes }) {
                             <span className={styles.numero}>Questão {indice + 1}</span>
                             {finalizado ? (
                                 acertou ? (
-                                    <span className={styles.selo}>
-                                        <CircleCheck size={18} /> Acertou
-                                    </span>
+                                    <Tag color="success" icon={<CircleCheck size={14} />}>
+                                        Acertou
+                                    </Tag>
                                 ) : (
-                                    <span className={styles.seloErro}>
-                                        <CircleX size={18} /> Errou
-                                    </span>
+                                    <Tag color="error" icon={<CircleX size={14} />}>
+                                        Errou
+                                    </Tag>
                                 )
                             ) : null}
                         </div>
@@ -233,7 +241,7 @@ export default function Simulado({ questoes }) {
                 </button>
             ) : (
                 <div className={styles.final}>
-                    {aviso ? <p className={styles.aviso}>{aviso}</p> : null}
+                    {aviso ? <Alert type="warning" showIcon title={aviso} /> : null}
                     <div className={styles.navegacao}>
                         {atual > 0 ? (
                             <button className={styles.botaoVoltar} onClick={() => irPara(atual - 1)}>
@@ -255,5 +263,13 @@ export default function Simulado({ questoes }) {
                 </div>
             )}
         </div>
+    );
+}
+
+export default function Simulado(props) {
+    return (
+        <Antd>
+            <Conteudo {...props} />
+        </Antd>
     );
 }

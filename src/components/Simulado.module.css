@@ -554,3 +554,14 @@
         display: flex;
     }
 }
+
+.notaCirculo {
+    color: var(--branco);
+    font-size: 3rem;
+    letter-spacing: -0.04em;
+}
+
+.notaCirculo span {
+    color: #c5d3ee;
+    font-size: 1.4rem;
+}

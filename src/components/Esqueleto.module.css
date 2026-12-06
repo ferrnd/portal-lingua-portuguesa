@@ -10,54 +10,23 @@
     margin: 40px auto 0;
 }
 
-.pulso {
-    display: block;
-    border-radius: 4px;
-    background: #e9ebef;
-    animation: pulsar 1.4s ease-in-out infinite;
+/* o Skeleton.Node do antd tem tamanho fixo; aqui ele ocupa a largura do cartão */
+.imagem,
+.imagemGrande {
+    width: 100% !important;
+    margin-bottom: 16px;
 }
 
-.imagem {
+.imagem :global(.ant-skeleton-node) {
+    width: 100% !important;
+    height: auto !important;
     aspect-ratio: 16 / 10;
 }
 
-.imagemGrande {
-    height: 360px;
+.imagemGrande :global(.ant-skeleton-node) {
+    width: 100% !important;
+    height: 360px !important;
     margin-top: 28px;
-}
-
-.titulo {
-    width: 80%;
-    height: 40px;
-    margin: 0 auto;
-}
-
-.linha {
-    height: 16px;
-    margin-top: 14px;
-}
-
-.linhaCurta {
-    width: 60%;
-    height: 16px;
-    margin-top: 10px;
-}
-
-.bloco .linha,
-.bloco .linhaCurta {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-@keyframes pulsar {
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.45;
-    }
 }
 
 @media (max-width: 1000px) {
@@ -69,7 +38,7 @@
         display: none;
     }
 
-    .imagemGrande {
-        height: 220px;
+    .imagemGrande :global(.ant-skeleton-node) {
+        height: 220px !important;
     }
 }
