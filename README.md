@@ -153,7 +153,7 @@ O quadro completo das tarefas está no [Trello da equipe](https://trello.com/b/S
 
 ## Equipe
 
-Grupo 4: Fernando, Luiz, Piva, Rebeca, Tupi e Yasmin. Seguindo a LGPD, a equipe aparece só pelo primeiro nome ou apelido.
+Grupo 4: Fernando, Luiz, Piva, Rebeca, Cauã e Yasmim. Seguindo a LGPD, a equipe aparece só pelo primeiro nome ou apelido.
 
 ## Créditos das imagens
 As notícias usam a imagem por link externo, como pede o projeto. Sempre que possível, o link aponta para a fonte original (Wikimedia Commons, MEC, Jornal da Unesp, Jornal da USP, Pexels). As fotos que editamos, ou que não têm link original disponível, ficam em `public/noticias/` e são usadas pelo link raw do GitHub. Nas fotos com pessoas, os rostos e os nomes foram borrados.
